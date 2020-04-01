@@ -1,5 +1,5 @@
 The most advanced form of mod possible at this time will be a species replacement mod. To accomplish this task one can follow the steps outlined below:
-1) Double click `ovl_tool.bat` to start the main tool.
+1) Double click `ovl_tool_gui.py` to start the main tool.
 2) Open the OVL file for the chosen dinosaur species to be replaced.
 3) Unpack the OVL file to a folder.
 4) Import the MDL2 of the dinosaur into blender.
@@ -8,7 +8,7 @@ The most advanced form of mod possible at this time will be a species replacemen
 7) edit the PNG files as needed
 8) inject any edited files back into the OVL tool and save the new dinosaur OVL. An OVS file is automatically edited and saved too, if present.
 9) replace the stock OVL (+ OVS) with the new one, back up the old one
-10) Double click `ovl_tool.bat` to start the main tool.
+10) Double click `ovl_tool_gui.py` to start the main tool.
 11) Open the Loc.OVL file for the language your game uses from the content folder containing the dinosaur species you want to replace
 12) Unpack the OVL file to a folder.
 13) Edit the Txt files relevant to replacing the species.

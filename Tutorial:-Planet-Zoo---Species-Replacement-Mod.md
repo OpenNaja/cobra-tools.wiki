@@ -1,5 +1,5 @@
 The most advanced form of mod possible at this time will be full model replacement. To accomplish this one can follow the following steps:
-1) Double click `ovl_tool.bat` to start the main tool.
+1) Double click `ovl_tool_gui.py` to start the main tool.
 2) Open the OVL file for the chosen species to be replaced.
 3) Unpack the OVL file to a folder.
 4) Import the MDL2 of the animal into blender.

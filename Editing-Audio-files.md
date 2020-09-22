@@ -7,6 +7,7 @@ backup your ovl and aux files
 
 
 unpack your audio ovl (with the aux files present in the same folder) and identify which .ogg file you want to replace.
+(if you have errors unpacking the oggs, select show temp files to export the vanilla files as .wem instead to obtain the filenames)
 
 rename your converted .wem file to match the ogg you want to replace.
 

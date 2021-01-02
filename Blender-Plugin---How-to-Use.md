@@ -7,7 +7,7 @@ A toolset for blender allowing the import and export of models, textures and ani
 
 ### Installation
 - Supported Blender versions: [**2.81+**](https://www.blender.org/download/)
-- Get the latest release of the plugin [here](https://github.com/OpenNaja/cobra-tools).
+- Get the latest source of the plugin [here](https://github.com/OpenNaja/cobra-tools).
 - To install the plugin with the addon installer in Blender, click `Edit` > `Preferences` > `Add-ons` > `Install...` and select the ZIP you just downloaded.
 
 ### How To Use

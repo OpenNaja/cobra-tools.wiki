@@ -24,33 +24,33 @@ Copy your content pack choice from step 2 and rename it to the chosen codename.
 
 #### Step 8: Rename the Lua filename to use the new folder codename #### 
 
-#### Step 9: edit the dinosaursownership fdb #### 
+#### Step 9: edit the dinosaurs ownership fdb  and rename it to use the new folder name #### 
+under security ownership remove all rows except one.
+choose a random unique species ID for the remaining UniqueKey, I reccomend a 4-5 digit number. 
+save
+
+#### Step 10: edit the research ownership fdb and rename it to use the new folder name #### 
+under security ownership remove all rows except one.
+use the same random species ID as your new research ID. 
+save
+
+#### Step 11: edit the expedition ownership fdb and rename it to use the new folder name #### 
+under security ownership remove all rows except one.
+use your species codename for the new expedition ID
+save
 
 #### Step 12: Create 5 .assetpkg files with the following names and content:  #### 
 note: file names themselves are lowercase but use of codenames inside file contents are case sensitive
 
-name: `<species codename>.assetpkg`
-
+1. name: `<species codename>.assetpkg`<br/>
 content: `ovldata\<folderName>\Dinosaurs\<Species Codename>\<Species Codename>`
-
-
-name: `dinosaurs_sizelarge_<species codename>.assetpkg`
-
+2. name: `dinosaurs_sizelarge_<species codename>.assetpkg`<br/>
 content: `ovldata\<folderName>\UI\Icons\Dinosaurs_SizeLarge_<Species Codename>\Dinosaurs_SizeLarge_<Species Codename>`
-
-
-name: `researchicons_fossils<species codename>.assetpkg`
-
+3. name: `researchicons_fossils<species codename>.assetpkg`<br/>
 content: `ovldata\<folderName>\UI\Icons\ResearchIcons_Fossils<Species Codename>\ResearchIcons_Fossils<Species Codename>`
-
-
-name: `researchlargefossils<species codename>.assetpkg`
-
+4. name: `researchlargefossils<species codename>.assetpkg`<br/>
 content: `ovldata\<folderName>\UI\Icons\ResearchLargeFossils<Species Codename>\ResearchLargeFossils<Species Codename>`
-
-
-name: `dinosaurs_sizestandard<species codename.assetpkg`
-
+5. name: `dinosaurs_sizestandard<species codename.assetpkg`<br/>
 content: `ovldata\<folderName>\UI\Icons\Dinosaurs_SizeStandard<Species Codename>\Dinosaurs_SizeStandard<Species Codename>`
 
 

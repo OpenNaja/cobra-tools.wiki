@@ -33,21 +33,26 @@ name: `<species codename>.assetpkg`
 
 content: `ovldata\<folderName>\Dinosaurs\<Species Codename>\<Species Codename>`
 
+
 name: `dinosaurs_sizelarge_<species codename>.assetpkg`
 
 content: `ovldata\<folderName>\UI\Icons\Dinosaurs_SizeLarge_<Species Codename>\Dinosaurs_SizeLarge_<Species Codename>`
+
 
 name: `researchicons_fossils<species codename>.assetpkg`
 
 content: `ovldata\<folderName>\UI\Icons\ResearchIcons_Fossils<Species Codename>\ResearchIcons_Fossils<Species Codename>`
 
+
 name: `researchlargefossils<species codename>.assetpkg`
 
 content: `ovldata\<folderName>\UI\Icons\ResearchLargeFossils<Species Codename>\ResearchLargeFossils<Species Codename>`
 
+
 name: `dinosaurs_sizestandard<species codename.assetpkg`
 
 content: `ovldata\<folderName>\UI\Icons\Dinosaurs_SizeStandard<Species Codename>\Dinosaurs_SizeStandard<Species Codename>`
+
 
 
 

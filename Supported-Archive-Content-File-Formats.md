@@ -3,7 +3,7 @@
 |    ASSETPACKAGE    |           OVL resolve name            |    X    |    X   |    X   | Any text editor                                                 |
 |     ENUMNAMER      |           List of values              |    X    |        |    X   | Any text editor                                                 |
 |     MDL2 & MS2     |        Mesh data link & buffer        |    X    |    X   |        |                   Blender 2.81+ & Cobra Plugin                  |
-|         FGM        |       Fragment Material properties    |    X    |    X   |        |                            FGM Editor                           |
+|         FGM        |       Fragment Material properties    |    X    |    X   |    X   |                            FGM Editor                           |
 |      PNG / DDS     |          Textures, GUI images         |    X    |    X   |        |           Any image editor<br>(Recommended: Gimp, PS)           |
 |         FDB        |        Stats, asset definitions       |    X    |    X   |        | SQLite database editor<br>(Recommended: [SQliteStudio](https://sqlitestudio.pl/)) |
 |         TXT        |              Ingame texts             |    X    |    X   |    X   | Any text editor                                                 |

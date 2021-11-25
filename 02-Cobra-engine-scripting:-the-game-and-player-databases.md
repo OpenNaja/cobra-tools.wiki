@@ -1,0 +1,68 @@
+Lua scripting for the Cobra is not complicated, the problem is the context where you run your Lua script/code in. Some of these context (like park managers or entity manipulators) require the injection of your Lua script through [ACSE](https://github.com/OpenNaja/ACSE), however; this is not strictly necessary and there are other contexts where the game can be scripted. One of these context being initialized early and available through all the game is the the game database.
+
+The game database
+=================
+
+The cobra engine uses a pluggable modular approach for its internal runtime database. Most of the game asset configuration is done and made available through the game database. Whether it is the cost of a Lion in Park Zoo or the list of available dinosaurs in Jurassice World Evolution, the game database holds this information. There a set of database modules pre-defined in the game main script (gamescript), but the database driver can load additional modules throught the initialization process of every content pack. 
+
+## using the game database
+
+There are different ways to interact with the database and perform [CRUD](https://en.wikipedia.org/wiki/CRUD) operations on it while the game is running, but this will happend outside of the context of the main database and will covered later. For now this little introduction will be enough:
+
+To access the game database through the exposed game API all you need to do is require the corresponding module and call its functions, however; the content of the database depends on the game title. For example, we can get an Island defintion from the database in Jurassic World Evolution 2 with this code:
+
+```Lua
+local GameDatabase = require("Database.GameDatabase")
+local islandData = GameDatabase.GetIslandTable('Challenge_01_Taiga')
+```
+The game database will return the island information that we can now modify at our own will. There are more island related functions in Jurassic World Evolution 2 available, like: AddIsland, RemoveIsland, RemoveAllIslands, SaveIsland, LoadIsland. These functions have been added to the game database by the island database manager, that has been loaded as part of a content pack.
+
+At this point you are wondering: 'ok, but where do I put this code so it gets executed?' The answer is 'you still don't have a Lua context' to run your code in. 
+
+We continue expanding our ***ExampleContentPack** project giving it database support. This step is completely optional and only required if you want to have your custom data loaded into the game database. In addition to have our custom Lua code added to the database, our Lua code will be executed inside the game database context. This will be our first Lua execution point for our content pack.
+
+## Game database hot-plug module implementation
+
+The game database allows for hot-plugin definition in two different initialization steps, one being the content merging process and the other one being the database operation.
+
+### The database content merging process
+
+We will create a custom database modular plugin in our content pack to interact with the game during the database initialisation process, the game will try to merge all the database information from all content packs. For that, it will look for any file inside the Init ovl file called 'Databases.{contentpackname}.lua" and load them.
+
+Start with creating the following file ```ExampleContentPack\Init\Databases.ExampleContentPack.lua``` with the following content:
+```Lua
+-- ExampleContentPack database script
+-- This script will hook into the gamedatabase content merging process
+
+-- This little block is required for non-compiled Lua scripts. It re-defines some globals for use within the script
+local global = _G
+local api = global.api
+local debug = api.debug
+local table = global.table
+local require = require
+local string = string
+local ExampleContentPackDatabase = module(...)
+
+local tConfig = {
+
+    -- Tell the main game database controller to load the following fdb files
+    tLoad = {},
+
+    -- Tell the game to create and/or merge the in-game databases 
+    tCreateAndMerge = {},
+
+    }
+}
+ExampleContentPackDatabase.GetDatabaseConfig = function()
+    return tConfig
+end
+```
+Note: Double check the file name and location. 
+
+And there it is, this Lua script will be executed and the function GetDatabaseConfig called once during the game database merging process. It is still too early to have access to most of the game features, and the game data is still being loaded so there is not really much you can do at this point, however; this gives you the scaffolding to modify some of the game information without replacing the original files. 
+
+### Modifying existing game databases
+
+This point is where the game is merging the content, and therefore it is asking to all content packs to provide them with any 'data' that needs to be added to the database. We can use this point in the game execution to modify or add existing data to the game, however; the data being process depends on the game title. 
+
+In the case of Jurassic World Evolution, the game loads a dinosaurs database from its main content pack (Content0).

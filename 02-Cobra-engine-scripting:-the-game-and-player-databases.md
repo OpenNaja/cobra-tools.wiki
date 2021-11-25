@@ -330,18 +330,6 @@ ExampleContentDatabaseManager.AddDatabaseFunctions = function(_tDatabaseFunction
   end
 end
 
-
--- This table contains the list of functions our module wants to add to the player database.
-ExampleContentDatabaseManager.tCareerMethods = {)
-
--- This method will be called when our manager gets initialized to inject custom functions 
--- in the game database. These functions will be available for the rest of the game Lua modules.
-ExampleContentDatabaseManager.AddCareerMethods = function(_tCareerMethods)
-  for sName,fnMethod in pairs(ExampleContentDatabaseManager.tCareerMethods) do
-    _tCareerMethods[sName] = fnMethod
-  end
-end
-
 -- This method will be called after our manager gets initialized, all Database and Player methods have 
 -- been added to the main game databases.
 ExampleContentDatabaseManager.Setup = function()
@@ -349,16 +337,9 @@ end
 
 
 --
--- Database active functions. These functions cam be called while our database manager is active.
+-- Database active functions. These functions are optional and can be called while our database manager is active.
 --
-
-
-
-
-
-
-
-
+-- Nothing included yet.
 
 
 --
@@ -376,5 +357,54 @@ end
 ExampleContentDatabaseManager.Shutdown = function()
 end
 
+```
+
+The file above is a good template for a database manager. Database manager can have more hooks used by the game but for our current purpose we will limit the template to what we need. This file will be loaded by the database manager and the different methods will get called in order of the template: Setup() first, then AddDatabaseFunctions(), then Init().
+
+### Adding custom functions to the main game database.
+
+It is time to add our custom database functions to the game. We initially decided we needed SQL queries to look up an ID based on a name, find a value based on an ID, and update an entry value based on an ID. We can just create three functions to provide this functionality through the game database.
+Start with populating the TestDatabasePSCol.tDatabaseFunctions table in the ```ExampleContentPack\Main\Database.ExampleContentDatabaseManager.lua``` file with the following content:
+```Lua
+TestDatabasePSCol.tDatabaseFunctions = {
+
+	-- This function will return all the Ids inside TestTable1 of TestCustomData.fdb
+	GetAllTestDataIds = function()
+		return TestDatabasePSCol._GetAllTestDataIds()
+	end,
+	-- This function will return the Id for a name inside TestTable1 of TestCustomData.fdb
+	GetTestDataIdFromName = function(_sName)
+		return TestDatabasePSCol._GetTestDataIdFromName(_sName)
+	end,
+	-- This function will return the vakye for an Id inside TestTable1 of TestCustomData.fdb
+	GetTestDataValueFromId = function(_nId)
+		return TestDatabasePSCol._GetTestDataValueFromId(_nId)
+	end,
+	SetTestDataValueFromId = function(_nId, _sValue)
+		return TestDatabasePSCol._SetTestDataValueFromId(_nId, _sValue)
+	end
+}
+```
+Now, each one of these functions requires the real function to perform each custom database query through the prepared statements we added before. The following code requires the GameDatabase Lua component and performs SQL queries to the game database. Read each one to understand how to use the 
+prepared statements in-game interface when interacting with a database.
+
+We need to add another chunk of Lua code to the file, for code clarity at the bottom of it (after the :Shutdown() code).
+
+```Lua
+--
+-- Custom Database API
+--
+
+TestDatabasePSCol._GetAllTestDataIds() = function
+end
+
+TestDatabasePSCol._GetTestDataIdFromName  = function(_sName)
+end
+
+TestDatabasePSCol._GetTestDataValueFromId = function(_nId)
+end
+
+TestDatabasePSCol._SetTestDataValueFromId = function(_nId, _sValue)
+end
 
 ```

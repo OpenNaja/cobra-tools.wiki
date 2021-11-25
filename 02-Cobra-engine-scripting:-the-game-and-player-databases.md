@@ -213,8 +213,8 @@ local tConfig = {
 	-- Define the new entry here. This Key will give the name to the table in the game database.
 	-- This time are creating a new database instead of modifying an existing one, so the entry
 	-- will look a bit different.
-	-- MyTestData is the name of table the game will create for us.
-	MyTestData = {
+	-- ExampleTestData is the name of table the game will create for us.
+	ExampleTestData = {
 		
 		-- Specify Which one of the database files is to be considered the first one
 		-- One to which other databases can merge to. We associated our custom fdb file 
@@ -364,6 +364,7 @@ The file above is a good template for a database manager. Database manager can h
 ### Adding custom functions to the main game database.
 
 It is time to add our custom database functions to the game. We initially decided we needed SQL queries to look up an ID based on a name, find a value based on an ID, and update an entry value based on an ID. We can just create three functions to provide this functionality through the game database.
+
 Start with populating the TestDatabasePSCol.tDatabaseFunctions table in the ```ExampleContentPack\Main\Database.ExampleContentDatabaseManager.lua``` file with the following content:
 ```Lua
 TestDatabasePSCol.tDatabaseFunctions = {
@@ -396,15 +397,96 @@ We need to add another chunk of Lua code to the file, for code clarity at the bo
 --
 
 TestDatabasePSCol._GetAllTestDataIds() = function
+	local result = nil
+	local database = global.api.database
+	
+	-- We called our database 'ExampleTestData' in the Databases.ExampleContentPack.Lua file
+	-- We created a Prepared Statement called 'GetAllIdFromTestTable1'
+ 	local cPSInstance = database.GetPreparedStatementInstance("ExampleTestData", "GetAllIdFromTestTable1")
+ 	if cPSInstance ~= nil then
+		database.BindComplete(cPSInstance)
+		database.Step(cPSInstance)
+		result = database.GetAllResults(cPSInstance, false)
+	end
+
+	return result
 end
 
+-- This function will search the database for rows with the name = _sName and return
+-- the first match. _sName has to be a string.
 TestDatabasePSCol._GetTestDataIdFromName  = function(_sName)
+	local result = nil
+	local database = global.api.database
+	
+	-- We called our database 'ExampleTestData' in the Databases.ExampleContentPack.Lua file
+	-- We created a Prepared Statement called 'GetTestTable1IdFromName'
+ 	local cPSInstance = database.GetPreparedStatementInstance("ExampleTestData", "GetTestTable1IdFromName")
+ 	if cPSInstance ~= nil then
+		database.BindParameter(cPSInstance, 1, _sName)
+		database.BindComplete(cPSInstance)
+		database.Step(cPSInstance)
+		local tRows = database.GetAllResults(cPSInstance, false)
+		result = tRows[1] or nil
+	end
+
+	return result
 end
 
+-- This function will search the database for rows with the Id = _sId and return
+-- the first match. _sId has to be a number.
 TestDatabasePSCol._GetTestDataValueFromId = function(_nId)
+	local result = nil
+	local database = global.api.database
+	
+	-- We called our database 'ExampleTestData' in the Databases.ExampleContentPack.Lua file
+	-- We created a Prepared Statement called 'GetTestTable1ValueFromId'
+ 	local cPSInstance = database.GetPreparedStatementInstance("ExampleTestData", "GetTestTable1ValueFromId")
+ 	if cPSInstance ~= nil then
+		database.BindParameter(cPSInstance, 1, _sId)
+		database.BindComplete(cPSInstance)
+		database.Step(cPSInstance)
+		local tRows = database.GetAllResults(cPSInstance, false)
+		result = tRows[1] or nil
+	end
+
+	return result
 end
 
 TestDatabasePSCol._SetTestDataValueFromId = function(_nId, _sValue)
+	local result = nil
+	local database = global.api.database
+	
+	-- Before we try to change the database we need to enable writing mode to it.
+	-- By default all databases are Read-Only after they are being loaded and merged.
+	database.SetReadOnly("ExampleTestData", false)
+
+	-- We called our database 'ExampleTestData' in the Databases.ExampleContentPack.Lua file
+	-- We created a Prepared Statement called 'SetTestTable1ValueForId'
+ 	local cPSInstance = database.GetPreparedStatementInstance("ExampleTestData", "SetTestTable1ValueForId")
+ 	if cPSInstance ~= nil then
+		database.BindParameter(cPSInstance, 1, _sId)
+		database.BindParameter(cPSInstance, 2, _sName)
+		database.BindComplete(cPSInstance)
+		database.Step(cPSInstance)
+		local tRows = database.GetAllResults(cPSInstance, false)
+		result = tRows[0] or nil
+	end
+
+	-- Before returning, lock the database again.
+	database.SetReadOnly("ExampleTestData", true)
+
+	return result
 end
+
+```
+
+We have finished for now, re-pack the Init.ovl and Main.ovl files and try again. Despite it would appear nothing has changed, in reallity we have modified the game database API, with newly created functions provided by our own custom Database manager module.
+
+Once our module has been initialised, our API methods will be added to the main game database, and any module can use them with the following code snippet:
+```Lua
+
+  local GameDatabase = require("Database.GameDatabase")
+  local tIds = GameDatabase.GetAllTestDataIds()
+  local tId  = GameDatabase.GetTestDataIdFromName("Name1")
 
 ```

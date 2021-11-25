@@ -87,44 +87,44 @@ Now we need to instruct the game to load this file and merge its contents with t
 
 local tConfig = {
 
-    -- Tell the main game database controller to load the following fdb files
-    -- where sSymbol is the fdb name, and the key is the name we will use
-    -- to reference this fdb name. We are loading TestBuildings.fdb as 'TestBuildingsFile'.
+	-- Tell the main game database controller to load the following fdb files
+	-- where sSymbol is the fdb name, and the key is the name we will use
+	-- to reference this fdb name. We are loading TestBuildings.fdb as 'TestBuildingsFile'.
 	-- You can load different tables at this point
-    tLoad = {
+	tLoad = {
 
-        TestBuildingsFile = {
-		sSymbol = "TestBuildings"
-	}
+		TestBuildingsFile = {
+			sSymbol = "TestBuildings"
+		}
 
-    },
+	},
 
-    -- Additionaly, we need to tell the game to create the in-game runtime database
-    -- and merge its content. To interact with the database we need to specify the
+	-- Additionaly, we need to tell the game to create the in-game runtime database
+	-- and merge its content. To interact with the database we need to specify the
 	-- tables to look from and the prepared
-    -- statements to use (the pscollection name):
+	-- statements to use (the pscollection name):
 	-- If the runtime database already exists, the current data will be
 	-- merged with the existing one based on the table/colum rules defined
 	-- in the database.
-    tCreateAndMerge = {
+	tCreateAndMerge = {
 
 
-	-- Define the new entry here. This Key will give the name to the table in the game database.
-	-- We are modifying the original database called 'Buildings' by the game created in content0.
-	-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
-        Buildings = {
+		-- Define the new entry here. This Key will give the name to the table in the game database.
+		-- We are modifying the original database called 'Buildings' by the game created in content0.
+		-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
+        	Buildings = {
 
 
-		-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
-		-- several databases here as long as they have the same structure. For now we just merge
-		-- our single file.
-		tChildrenToMerge = {
-			"TestBuildingsFile"
-		}
+			-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
+			-- several databases here as long as they have the same structure. For now we just merge
+			-- our single file.
+			tChildrenToMerge = {
+				"TestBuildingsFile"
+			}
 
-        },
+	        },
 
-    }
+    	}
 }
 ```
 
@@ -170,71 +170,71 @@ Back to our ```ExampleContentPack\Init\Databases.ExampleContentPack.lua``` file,
 ```Lua
 local tConfig = {
 
-    -- Tell the main game database controller to load the following fdb files
-    -- where sSymbol is the fdb name, and the key is the name we will use
-    -- to reference this fdb name. We are loading TestBuildings.fdb as 'TestBuildingsFile'.
+	-- Tell the main game database controller to load the following fdb files
+	-- where sSymbol is the fdb name, and the key is the name we will use
+	-- to reference this fdb name. We are loading TestBuildings.fdb as 'TestBuildingsFile'.
 	-- Additionally, we are loading our custom fdb file as well
-    tLoad = {
+	tLoad = {
 
-        TestBuildingsFile = {
-		sSymbol = "TestBuildings"
+		TestBuildingsFile = {
+			sSymbol = "TestBuildings"
+		},
+		TestCustomDataFile = {
+			sSymbol = "TestCustomData"
+		}
+
 	},
-	TestCustomDataFile = {
-		sSymbol = "TestCustomData"
-	}
 
-    },
-
-    -- Additionaly, we need to tell the game to create the in-game runtime database
-    -- and merge its content. To interact with the database we need to specify the
+	-- Additionaly, we need to tell the game to create the in-game runtime database
+	-- and merge its content. To interact with the database we need to specify the
 	-- tables to look from and the prepared
-    -- statements to use (the pscollection name):
+	-- statements to use (the pscollection name):
 	-- If the runtime database already exists, the current data will be
 	-- merged with the existing one based on the table/colum rules defined
 	-- in the database.
-    tCreateAndMerge = {
+	tCreateAndMerge = {
 
 
-	-- Define the new entry here. This Key will give the name to the table in the game database.
-	-- We are modifying the original database called 'Buildings' by the game created in content0.
-	-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
-        Buildings = {
+		-- Define the new entry here. This Key will give the name to the table in the game database.
+		-- We are modifying the original database called 'Buildings' by the game created in content0.
+		-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
+        	Buildings = {
 
-		-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
-		-- several databases here as long as they have the same structure. For now we just merge
-		-- our single file.
-	        tChildrenToMerge = {
-			"TestBuildingsFile"
-		}
+			-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
+			-- several databases here as long as they have the same structure. For now we just merge
+			-- our single file.
+	        	tChildrenToMerge = {
+				"TestBuildingsFile"
+			}
 
-        },
+        	},
 		
 		
-	-- Define the new entry here. This Key will give the name to the table in the game database.
-	-- This time are creating a new database instead of modifying an existing one, so the entry
-	-- will look a bit different.
-	-- ExampleTestData is the name of table the game will create for us.
-	ExampleTestData = {
+		-- Define the new entry here. This Key will give the name to the table in the game database.
+		-- This time are creating a new database instead of modifying an existing one, so the entry
+		-- will look a bit different.
+		-- ExampleTestData is the name of table the game will create for us.
+		ExampleTestData = {
 		
-		-- Specify Which one of the database files is to be considered the first one
-		-- One to which other databases can merge to. We associated our custom fdb file 
-		-- to the key: 'TestCustomDataFile'
-		FirstChild = "TestCustomDataFile"
+			-- Specify Which one of the database files is to be considered the first one
+			-- One to which other databases can merge to. We associated our custom fdb file 
+			-- to the key: 'TestCustomDataFile'
+			FirstChild = "TestCustomDataFile"
 
 
-		-- Specify one or more Prepared statement collections to operate with
-		-- this database. For the game to access the data in the fdb file, it needs a set of 
-		-- prepared statements. This list of statements will be associated to the table
-		-- internally by the game database
-		tCollections = {"ExampleContentPackPSList"},			
+			-- Specify one or more Prepared statement collections to operate with
+			-- this database. For the game to access the data in the fdb file, it needs a set of 
+			-- prepared statements. This list of statements will be associated to the table
+			-- internally by the game database
+			tCollections = {"ExampleContentPackPSList"},			
 			
-		-- Additionally, we coul djust specific specific Prepared Statements to be assigned 
-		-- to this database adding their names to the statements table.
-		-- tStatements = { "testStatement "}
+			-- Additionally, we coul djust specific specific Prepared Statements to be assigned 
+			-- to this database adding their names to the statements table.
+			-- tStatements = { "PreparedStatementName"}
+		
+		}
 		
 	}
-		
-    }
 }
 ```
 

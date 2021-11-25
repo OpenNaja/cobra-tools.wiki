@@ -9,7 +9,7 @@ The cobra engine uses a pluggable modular approach for its internal runtime data
 
 There are different ways to interact with the database and perform [CRUD](https://en.wikipedia.org/wiki/CRUD) operations on it while the game is running, but this will happend outside of the context of the main database and will covered later. For now this little introduction will be enough:
 
-To access the game database through the exposed game API all you need to do is require the corresponding module and call its functions, however; the content of the database depends on the game title. For example, we can get an Island defintion from the database in Jurassic World Evolution 2 with this code:
+To access the game database through the exposed game API all you need to do is require the corresponding module and call its functions, however; the content of the database depends on the game title. For example, we can get an Island definition from the database in Jurassic World Evolution 2 with this code:
 
 ```Lua
 local GameDatabase = require("Database.GameDatabase")
@@ -61,15 +61,21 @@ Note: Double check the file name and location.
 
 And there it is, this Lua script will be executed and the function GetDatabaseConfig called once during the game database merging process. It is still too early to have access to most of the game features, and the game data is still being loaded so there is not really much you can do at this point, however; this gives you the scaffolding to modify some of the game information without replacing the original files. 
 
+### Cobra engine game database files
+
+The main game database manager in cobra engine supports different methods to hold its data. While internally it creates a volatile SQLite database, some of the information it handles is saved as tables by their content providers. One of these examples is the Island database manager of Jurassic World Evolution 1 and 2. The island data is not stored in any file and created ad-hoc in memory from a Lua table. Some other modules like the Buildings provider in the same title, stores all the building-related information in a SQLite database. These game databases have the extension .fdb and can be edited with any SQLite browser. Our recommendation is [SQLiteStudio](https://sqlitestudio.pl/).
+
 ### Modifying existing game databases
 
 This point is where the game is merging the content, and therefore it is asking to all content packs to provide them with any 'data' that needs to be added to the database. We can use this point in the game execution to modify or add existing data to the game, however; the data being process depends on the game title. 
 
-The overall process is to select which game fdb file you want to modify, make a copy of it into your content pack folder and instruct how to load and merge this database file in our Databases.ExampleContentPackDatabase.Lua
+For a quick test we can extract the fdb from its ovl, edit and modify the attributes we want, inject back in the ovl file using cobra-tools and save it back to its original file, but this change will stop working in the next update of the game when the files are replaced with their newer versions. 
+
+Ideally we want our content to be merged to the original content. The overall process is to select which game .fdb file(s) you want to modify, make a copy of it into your content pack folder, modify to whatever values you want and instruct how to load and merge this database file in our Databases.ExampleContentPackDatabase.Lua
 
 In the case of Jurassic World Evolution 2, the game defines the price for the different buildings in a database from its main content pack called: ```Content0\Main\C0Buildings.fdb```. Extract this file and make a copy in our ```ExampleContentPack\Main\```, and rename the file to ```TestBuildings.fdb```
 
-We now want to modify one of the entries in this database. Open the database, expand the table list and navigate to the table called 'Power'. This table defines how much power a building uses or produces. Lets change the power used by the Hatcery:
+We now want to modify one of the entries in this database. Open the database, expand the table list and navigate to the table called 'Power'. This table defines how much power a building uses or produces. Lets change the power used by the Hatchery:
 - Browse the data of the table 'Power'.
 - Find the line that has PWR_Generator in the Building column. 
 - Edit the PowerOutput in that row to 300.
@@ -127,3 +133,122 @@ Now we need to pack both the ```Init``` folder into Init.ovl and the ```Main``` 
 It is a good idea to remove every other entry in the new database that has not been modified and is not required, this will reduce the merging process errors.
 
 While this method works with fdb files, other databases do not store its data in a file, instead they are stored in a Lua table provided by the database script responsible for it. 
+
+### Adding custom databases
+
+When writting a content pack at some point you might want to introduce your own database files too. The game engine supports that, using a different scheme. This time have to tell the game database that our database file needs to be added to the game and it will be the Main content provider where other mods/content packs can merge their information to.
+
+#### Adding the fdb files 
+
+To add a custom database file to our ExampleContentPack mod, we first need to create the database. It needs to be a SQLite3 database and saved with the .fdb extension in the Main folder and we will name it ```ExampleContent\Main\TestCustomData.fdb```. 
+
+Open the database .fdb file and for this example we will create a table called 'TestTable1' With three columns:
+- Column name: "ID", type integer, Primary Key, Unique, Not Null
+- Column name: "Name", type string
+- Column name: "Value", type string
+
+This SQL sentence will create the table for you:
+```
+CREATE TABLE TestTable1 (
+    Id    INTEGER UNIQUE
+                  NOT NULL
+                  PRIMARY KEY,
+    Name  STRING,
+    Value STRING
+);
+```
+
+We want to have our table populated with some values, so lets go ahead an create a few entries, using IDs starting from 1001 (later we will query the table for these values). In this example I'll add the following entries:
+|  ID  | Name |  Value |
+|------|------|--------|
+| 1001 | Name1| Value1 |
+| 1002 | Name2| Value2 |
+Note: these values and Ids are not relevant, they are just to showcase the use of a custom database.
+
+Back to our ```ExampleContentPack\Init\Databases.ExampleContentPack.lua``` file, it is time to introduce the new fdb file in the game. Edit the lua file and modify the tConfig table to include the following:
+
+```Lua
+local tConfig = {
+
+    -- Tell the main game database controller to load the following fdb files
+    -- where sSymbol is the fdb name, and the key is the name we will use
+    -- to reference this fdb name. We are loading TestBuildings.fdb as 'TestBuildingsFile'.
+	-- Additionally, we are loading our custom fdb file as well
+    tLoad = {
+
+        TestBuildingsFile = {
+			sSymbol = "TestBuildings"
+		},
+		TestCustomDataFile = {
+			sSymbol = "TestCustomData"
+		}
+
+    },
+
+    -- Additionaly, we need to tell the game to create the in-game runtime database
+    -- and merge its content. To interact with the database we need to specify the
+	-- tables to look from and the prepared
+    -- statements to use (the pscollection name):
+	-- If the runtime database already exists, the current data will be
+	-- merged with the existing one based on the table/colum rules defined
+	-- in the database.
+    tCreateAndMerge = {
+
+
+		-- Define the new entry here. This Key will give the name to the table in the game database.
+		-- We are modifying the original database called 'Buildings' by the game created in content0.
+		-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
+        Buildings = {
+
+			tCollections = {"MyTestDataPSCOL"},
+
+			-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
+			-- several databases here as long as they have the same structure. For now we just merge
+			-- our single file.
+            tChildrenToMerge = {
+				"TestBuildingsFile"
+			}
+
+        },
+		
+		
+		-- Define the new entry here. This Key will give the name to the table in the game database.
+		-- This time are creating a new database instead of modifying an existing one, so the entry
+		-- will look a bit different.
+		-- MyTestData is the name of table the game will create for us.
+		MyTestData = {
+		
+			-- Specify Which one of the database files is to be considered the first one
+			-- One to which other databases can merge to. We associated our custom fdb file 
+			-- to the key: 'TestCustomDataFile'
+            FirstChild = "TestCustomDataFile"
+
+
+			-- Specify one or more Prepared statement collections to operate with
+			-- this database. For the game to access the data in the fdb file, it needs a set of 
+			-- prepared statements. This list of statements will be associated to the table
+			-- internally by the game database
+            tCollections = {"ExampleContentPackPSList"},			
+			
+			-- Additionally, we coul djust specific specific Prepared Statements to be assigned 
+			-- to this database adding their names to the statements table.
+			-- tStatements = { "testStatement "}
+		
+		
+		}
+		
+
+    }
+}
+```
+
+With this new config table in our database merging code, the game will load and fdb, assign it a table and associate the prepared statements with the database. But before we can use this new database, we need to create the prepared statement collection.
+
+#### Adding a Prepared Statements collection
+
+Prepared statements are 'predefined' SQL queries to interact with a database. It can support any number of arguments and operate with many different tables. The only difference to raw SQL queries is that they have been predefined, they have type constrains in their arguments and are less prone to fail because they are not build randomly. They are static and can't be modified. 
+
+
+
+
+

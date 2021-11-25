@@ -65,4 +65,16 @@ And there it is, this Lua script will be executed and the function GetDatabaseCo
 
 This point is where the game is merging the content, and therefore it is asking to all content packs to provide them with any 'data' that needs to be added to the database. We can use this point in the game execution to modify or add existing data to the game, however; the data being process depends on the game title. 
 
-In the case of Jurassic World Evolution, the game loads a dinosaurs database from its main content pack (Content0).
+The overall process is to select which game fdb file you want to modify, make a copy of it into your content pack folder and instruct how to load and merge this database file in our Databases.ExampleContentPackDatabase.Lua
+
+In the case of Jurassic World Evolution, the game defines the starting cash for every map from a database from its main content pack called: ```Content0\Main\C0Cash.fdb```. Extract this file and make a copy in our ```ExampleContentPack\Main\```, and rename the file to ```TestCash.fdb```
+
+We now want to modify one of the entries in this database. Open the database and carefully remove all the entries you don't want to modify. In this example I'm changing the starting of Challenge_01_Taiga_Easy mode (in the database it is row 
+
+remove all elements except one and change his starting cash 
+
+Add this lua
+
+Pack the Init folder into Init.ovl and launch the game, the starting cash should have been modified.
+
+

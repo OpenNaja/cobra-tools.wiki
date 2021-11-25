@@ -266,7 +266,7 @@ Cobra-tools treats PSCollections as XML file, and therefore they are easy to cra
 		<ArgumentType>3</ArgumentType>
 	</PreparedStatement>
 </PSCollection>
-
+Note: argument type 0 indicates an integer value, type 3 indicates a string value. The argumentstype are in order of creation, the first argumenttype belongs to the Prepared Statement parameter ?1, and so on.
 ```
 We could add more SQL Queries to the pscollection as we need. Some in-game databases have more than 40 statements in their Prepared Statements collection, but for now as an example these will be enough.
 

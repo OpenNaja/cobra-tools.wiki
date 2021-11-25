@@ -19,7 +19,7 @@ The game database will return the island information that we can now modify at o
 
 At this point you are wondering: 'ok, but where do I put this code so it gets executed?' The answer is 'you still don't have a Lua context' to run your code in. 
 
-We continue expanding our ***ExampleContentPack** project giving it database support. This step is completely optional and only required if you want to have your custom data loaded into the game database. In addition to have our custom Lua code added to the database, our Lua code will be executed inside the game database context. This will be our first Lua execution point for our content pack.
+We continue expanding our **ExampleContentPack** project giving it database support. This step is completely optional and only required if you want to have your custom data loaded into the game database. In addition to have our custom Lua code added to the database, our Lua code will be executed inside the game database context. This will be our first Lua execution point for our content pack.
 
 ## Game database hot-plug module implementation
 
@@ -71,10 +71,19 @@ In the case of Jurassic World Evolution, the game defines the starting cash for 
 
 We now want to modify one of the entries in this database. Open the database and carefully remove all the entries you don't want to modify. In this example I'm changing the starting of Challenge_01_Taiga_Easy mode (in the database it is row 
 
-remove all elements except one and change his starting cash 
+remove all rows except the one with the Id equal to Challenge_01_Taiga_Easy and change his starting cash. Remember to commit your changes to the database. 
 
-Add this lua
+Now we need to instruct the game to load this file and merge its contents with the existing database. Back to your Databases.ExampleContentPack.lua it is time to add information to the tLoad table: 
 
-Pack the Init folder into Init.ovl and launch the game, the starting cash should have been modified.
+```Lua
+
+
+
+
+
+```
+
+
+Pack the Init folder into Init.ovl and pack the Main folder into Main.ovl again and launch the game, the starting cash should have been modified.
 
 

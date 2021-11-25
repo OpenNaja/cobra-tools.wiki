@@ -275,4 +275,106 @@ At this point we can re-pack our Init.ovl and Main.ovl files and our content pac
 
 ## Cobra engine database managers
 
-To provide the game with support for the different data, content packs can inject custom database managers into the main game. Each one of these managers will be responsible for their data, whether it is in a .fdb file or a Lua table, or every other method available. In this example we have added a custom .fdb file to the game, now it is time to provide the game with access to these information through a custom database manager.
+To provide the game with support for the different data, content packs can inject custom database managers into the main game. Each one of these managers will be responsible for their data, whether it is in a .fdb file or a Lua table, or every other method available. The main game script will define a set of 'hardcoded' database managers it is expecting, however; additional database managers can be provided from a content pack. In this example we have added a custom .fdb file to the game, now it is time to provide the game with access to this information through a custom database manager. 
+
+### Creating a database main loader
+
+After the early initialization content mergning process, the game database will later look for content pack Lua database controllers through its pluggable system. Each content pack can define one or more database managers but initially it will look for a default one. It is time we go back to our Main content folder and create the ```ExampleContentPack\Main\database.ExampleContentPackluadatabase.lua``` file, with the following content:
+```Lua
+local global = _G
+local table = global.table
+local require = require
+local ExampleContentPackLoadDatabases = module(...)
+
+-- AddContentToCall is the hot-plug mechanism used by the game database to help content packs
+-- attach their own database managers to the game.
+ExampleContentPackLoadDatabases.AddContentToCall = function(_tContentToCall)
+
+	-- We tell the database manager to load our custom database manager by its Lua name
+	-- You can add as many as you want, ideally sepparating each manager for each content type you add
+	table.insert(_tContentToCall, require("Database.ExampleContentDatabaseManager"))
+end
+```
+
+With this file, the game database now Knows it needs to look for a file called: Database.ExampleContentDatabaseManager, so go ahead and create the ```ExampleContentPack\Main\Database.ExampleContentDatabaseManager.lua``` file, with the following content:
+```Lua
+-- This file is responsible of managing the data inside the TestBuildings.fdb and providing it to the game
+local global = _G
+local api = global.api
+local pairs = pairs
+local ipairs = ipairs
+local type = type
+local table = global.table
+local tostring = global.tostring
+local GameDatabase = require("Database.GameDatabase")
+local ExampleContentDatabaseManager = module(...)
+
+--
+-- Initialisation functions. These functions are called during the initialisation process only
+--
+
+-- This method will be called when our manager gets initialized, early in the game launch after
+-- all data has been merged for all the content packs. This method allows our manager to know
+-- the database is getting initialized.
+ExampleContentDatabaseManager.Init = function()
+end
+
+-- This table contains the list of functions our module wants to add to the game database.
+TestDatabasePSCol.tDatabaseFunctions = {}
+
+-- This method will be called when our manager gets initialized to inject custom functions 
+-- in the game database. These functions will be available for the rest of the game Lua modules.
+ExampleContentDatabaseManager.AddDatabaseFunctions = function(_tDatabaseFunctions)
+  for sMethod,fnMethod in pairs(ExampleContentDatabaseManager.tDatabaseFunctions) do
+    _tDatabaseFunctions[sMethod] = fnMethod
+  end
+end
+
+
+-- This table contains the list of functions our module wants to add to the player database.
+ExampleContentDatabaseManager.tCareerMethods = {)
+
+-- This method will be called when our manager gets initialized to inject custom functions 
+-- in the game database. These functions will be available for the rest of the game Lua modules.
+ExampleContentDatabaseManager.AddCareerMethods = function(_tCareerMethods)
+  for sName,fnMethod in pairs(ExampleContentDatabaseManager.tCareerMethods) do
+    _tCareerMethods[sName] = fnMethod
+  end
+end
+
+-- This method will be called after our manager gets initialized, all Database and Player methods have 
+-- been added to the main game databases.
+ExampleContentDatabaseManager.Setup = function()
+end
+
+
+--
+-- Database active functions. These functions cam be called while our database manager is active.
+--
+
+
+
+
+
+
+
+
+
+
+--
+-- Deinitialisation functions. These functions are called during the shutdown or restart processes only
+--
+
+-- This method will be called when the game database is shutting down for reinitialisation. It is a soft Re-Init
+-- of the database. We don't need to close or free resources if we don't want, but remember we have them open when
+-- the game database calls our :Init() function again.
+ExampleContentDatabaseManager.ShutdownForReInit= function()
+end
+
+-- This method will be called when the game database is shutting down and we need to close any 
+-- or free any resource we have open. The module will be unloaded after.
+ExampleContentDatabaseManager.Shutdown = function()
+end
+
+
+```

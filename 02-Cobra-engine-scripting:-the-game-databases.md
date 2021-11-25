@@ -544,6 +544,6 @@ ExampleContentDatabaseManager.Setup = function()
 end
 ```
 
-Now re-pack both, the Init.ovl and the Main.ovl file again, and the Backup Generator will always produce 123 units regardless the value in any of the Building databases loaded during the merging process.
+Now re-pack both, the Init.ovl and the Main.ovl file again, and the Backup Generator will always produce 123 units regardless the value in any of the Building databases loaded during the merging process. The same Prepared Statement can be used to modify other building power outputs, just need to run the query several times for the different values. Consider creating a function in the main Database controller to clean up and centralize your code.
 
 We haven't finished with the game databases yet, but the next topic covers a completely different area of database controllers and therefore needs to be split from this tutorial.

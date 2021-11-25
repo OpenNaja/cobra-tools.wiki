@@ -266,8 +266,9 @@ Cobra-tools treats PSCollections as XML file, and therefore they are easy to cra
 		<ArgumentType>3</ArgumentType>
 	</PreparedStatement>
 </PSCollection>
-Note: argument type 0 indicates an integer value, type 3 indicates a string value. The argumentstype are in order of creation, the first argumenttype belongs to the Prepared Statement parameter ?1, and so on.
 ```
+Note: argument type 0 indicates an integer value, type 3 indicates a string value. The argumentstype are in order of creation, the first argumenttype belongs to the Prepared Statement parameter ?1, and so on.
+
 We could add more SQL Queries to the pscollection as we need. Some in-game databases have more than 40 statements in their Prepared Statements collection, but for now as an example these will be enough.
 
 At this point we can re-pack our Init.ovl and Main.ovl files and our content pack will load, modify the existing Buildings database and add a custom .fdb database to the game. All this is happening during the game database boostrap/initialization process. However; we are still unable to make use of our custom .fdb data. Our Lua injection is happening too early in the database merging process and at this point probably not all the game tables have been populated with their final data.
@@ -298,7 +299,7 @@ end
 
 With this file, the game database now Knows it needs to look for a file called: Database.ExampleContentDatabaseManager, so go ahead and create the ```ExampleContentPack\Main\Database.ExampleContentDatabaseManager.lua``` file, with the following content:
 ```Lua
--- This file is responsible of managing the data inside the TestBuildings.fdb and providing it to the game
+-- This file is responsible of managing the data inside the TestCustomData.fdb and providing it to the game
 local global = _G
 local api = global.api
 local pairs = pairs

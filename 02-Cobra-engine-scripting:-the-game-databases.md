@@ -491,3 +491,59 @@ Once our module has been initialised, our API methods will be added to the main 
   local tId  = GameDatabase.GetTestDataIdFromName("Name1")
 
 ```
+
+## Modifying other content pack databases
+
+We have seen before how to merge our custom content data into another content pack database. However due to the merging process, another content pack can overwrite our changes if it is loaded after our content pack. With the use of prepared statements it is possible to have access to other databases after the content merging process has been completed. 
+
+Initially we modified the Buildings module increasing the power produced by the backup generator. We can do it again, but this time without needing any extra .fdb file.
+
+First we need a custom Prepared Statement to modify the appropriate table. So we start by creating a new Prepared Statement collection called ```ExampleContentPack\Init\ExampleBuildingsPSList.pscollection``` file and editing with a text editor. Add the following content to it:
+
+```xml
+<PSCollection>
+	<PreparedStatement name="SetPowerOutputForBuildingName" sql="UPDATE Power SET PowerOutput=?2 WHERE Building=?1;" />
+		<ArgumentType>3</ArgumentType>
+		<ArgumentType>0</ArgumentType>
+	</PreparedStatement>
+</PSCollection>
+```
+
+Now, back to our ```ExampleContentPack\Main\Database.ExampleContentDatabaseManager.lua```, we will modify our :Setup() to update the Buildings power after all the merging process has been completed. It should look like this:
+
+```Lua
+-- This method will be called after our manager gets initialized, all Database and Player methods have 
+-- been added to the main game databases.
+ExampleContentDatabaseManager.Setup = function()
+
+	-- Get access to the game database interface
+	local database = global.api.database
+	
+	-- Before we try to change the database we need to enable writing mode to it.
+	-- By default all databases are Read-Only after they are being loaded and merged.
+	database.SetReadOnly("Buildings", false)
+
+	-- We need to bind our new Prepared Statement collection to the Buildings database before
+	-- we can use any of its statements.
+	local bSuccess = database.BindPreparedStatementCollection("Buildings", "ExampleBuildingsPSList")
+	if bSuccess == 0 then return nil end
+
+	-- We created a Prepared Statement called 'SetTestTable1ValueForId'
+ 	local cPSInstance = database.GetPreparedStatementInstance("Buildings", "SetPowerOutputForBuildingName")
+ 	if cPSInstance ~= nil then
+		database.BindParameter(cPSInstance, 1, "PWR_Generator") -- first argument, string
+		database.BindParameter(cPSInstance, 2, 123)             -- second argument, number
+		database.BindComplete(cPSInstance)
+		database.Step(cPSInstance)
+		database.GetAllResults(cPSInstance, false)
+	end
+
+	-- Before returning, lock the database again.
+	database.SetReadOnly("Buildings", true)
+
+end
+```
+
+Now re-pack both, the Init.ovl and the Main.ovl file again, and the Backup Generator will always produce 123 units regardless the value in any of the Building databases loaded during the merging process.
+
+We haven't finished with the game databases yet, but the next topic covers a completely different area of database controllers and therefore needs to be split from this tutorial.

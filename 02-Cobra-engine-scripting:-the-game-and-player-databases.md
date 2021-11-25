@@ -94,8 +94,8 @@ local tConfig = {
     tLoad = {
 
         TestBuildingsFile = {
-			sSymbol = "TestBuildings"
-		}
+		sSymbol = "TestBuildings"
+	}
 
     },
 
@@ -109,18 +109,18 @@ local tConfig = {
     tCreateAndMerge = {
 
 
-		-- Define the new entry here. This Key will give the name to the table in the game database.
-		-- We are modifying the original database called 'Buildings' by the game created in content0.
-		-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
+	-- Define the new entry here. This Key will give the name to the table in the game database.
+	-- We are modifying the original database called 'Buildings' by the game created in content0.
+	-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
         Buildings = {
 
 
-			-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
-			-- several databases here as long as they have the same structure. For now we just merge
-			-- our single file.
-            tChildrenToMerge = {
-				"TestBuildingsFile"
-			}
+		-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
+		-- several databases here as long as they have the same structure. For now we just merge
+		-- our single file.
+		tChildrenToMerge = {
+			"TestBuildingsFile"
+		}
 
         },
 
@@ -177,11 +177,11 @@ local tConfig = {
     tLoad = {
 
         TestBuildingsFile = {
-			sSymbol = "TestBuildings"
-		},
-		TestCustomDataFile = {
-			sSymbol = "TestCustomData"
-		}
+		sSymbol = "TestBuildings"
+	},
+	TestCustomDataFile = {
+		sSymbol = "TestCustomData"
+	}
 
     },
 
@@ -195,49 +195,45 @@ local tConfig = {
     tCreateAndMerge = {
 
 
-		-- Define the new entry here. This Key will give the name to the table in the game database.
-		-- We are modifying the original database called 'Buildings' by the game created in content0.
-		-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
+	-- Define the new entry here. This Key will give the name to the table in the game database.
+	-- We are modifying the original database called 'Buildings' by the game created in content0.
+	-- The in-game databases can be found in the content0\Init\Databases.content0.lua file.
         Buildings = {
 
-			tCollections = {"MyTestDataPSCOL"},
-
-			-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
-			-- several databases here as long as they have the same structure. For now we just merge
-			-- our single file.
-            tChildrenToMerge = {
-				"TestBuildingsFile"
-			}
+		-- Specify our merging content, we loaded as TestBuildingsFile before. You can merge
+		-- several databases here as long as they have the same structure. For now we just merge
+		-- our single file.
+	        tChildrenToMerge = {
+			"TestBuildingsFile"
+		}
 
         },
 		
 		
-		-- Define the new entry here. This Key will give the name to the table in the game database.
-		-- This time are creating a new database instead of modifying an existing one, so the entry
-		-- will look a bit different.
-		-- MyTestData is the name of table the game will create for us.
-		MyTestData = {
+	-- Define the new entry here. This Key will give the name to the table in the game database.
+	-- This time are creating a new database instead of modifying an existing one, so the entry
+	-- will look a bit different.
+	-- MyTestData is the name of table the game will create for us.
+	MyTestData = {
 		
-			-- Specify Which one of the database files is to be considered the first one
-			-- One to which other databases can merge to. We associated our custom fdb file 
-			-- to the key: 'TestCustomDataFile'
-            FirstChild = "TestCustomDataFile"
+		-- Specify Which one of the database files is to be considered the first one
+		-- One to which other databases can merge to. We associated our custom fdb file 
+		-- to the key: 'TestCustomDataFile'
+		FirstChild = "TestCustomDataFile"
 
 
-			-- Specify one or more Prepared statement collections to operate with
-			-- this database. For the game to access the data in the fdb file, it needs a set of 
-			-- prepared statements. This list of statements will be associated to the table
-			-- internally by the game database
-            tCollections = {"ExampleContentPackPSList"},			
+		-- Specify one or more Prepared statement collections to operate with
+		-- this database. For the game to access the data in the fdb file, it needs a set of 
+		-- prepared statements. This list of statements will be associated to the table
+		-- internally by the game database
+		tCollections = {"ExampleContentPackPSList"},			
 			
-			-- Additionally, we coul djust specific specific Prepared Statements to be assigned 
-			-- to this database adding their names to the statements table.
-			-- tStatements = { "testStatement "}
+		-- Additionally, we coul djust specific specific Prepared Statements to be assigned 
+		-- to this database adding their names to the statements table.
+		-- tStatements = { "testStatement "}
 		
+	}
 		
-		}
-		
-
     }
 }
 ```
@@ -248,7 +244,35 @@ With this new config table in our database merging code, the game will load and 
 
 Prepared statements are 'predefined' SQL queries to interact with a database. It can support any number of arguments and operate with many different tables. The only difference to raw SQL queries is that they have been predefined, they have type constrains in their arguments and are less prone to fail because they are not build randomly. They are static and can't be modified. 
 
+During this example we have added a database with a table called 'TestTable1', with columns 'Id', 'name' and 'value'. We need to create a collection of Prepared Statements based on the interactions we expect to have with this database. For this example we will have:
+- A SQL Query to load all TestTable1 ID different values. It does not need arguments.
+- A SQL Query to find an ID based on the Name. It will need one argument of type String.
+- A SQL Query to find a Value based on an ID. It will need one argument of type Int.
+- A SQL Query to update a value based on an ID. It will need two arguments, Int for the ID and string for the new value.
+
+Cobra-tools treats PSCollections as XML file, and therefore they are easy to craft manually with any editor. Based on the previous list of SQL queries, we will create the ```ExampleContentPack\Init\ExampleContentPackPSList.pscollection``` file and edit with a text editor. Add the following content to it:
+
+```xml
+<PSCollection>
+	<PreparedStatement name="GetAllIdFromTestTable1" sql="SELECT id FROM TestTable1;" />
+	<PreparedStatement name="GetTestTable1IdFromName" sql="SELECT id from TestTable1 WHERE name=?1;">
+		<ArgumentType>3</ArgumentType>
+	</PreparedStatement>
+	<PreparedStatement name="GetTestTable1ValueFromId" sql="SELECT value from TestTable1 WHERE id=?1;">
+		<ArgumentType>0</ArgumentType>
+	</PreparedStatement>
+	<PreparedStatement name="SetTestTable1ValueForId" sql="UPDATE TestTable1 SET value=?2 WHERE id=?1;">
+		<ArgumentType>0</ArgumentType>
+		<ArgumentType>3</ArgumentType>
+	</PreparedStatement>
+</PSCollection>
+
+```
+We could add more SQL Queries to the pscollection as we need. Some in-game databases have more than 40 statements in their Prepared Statements collection, but for now as an example these will be enough.
+
+At this point we can re-pack our Init.ovl and Main.ovl files and our content pack will load, modify the existing Buildings database and add a custom .fdb database to the game. All this is happening during the game database boostrap/initialization process. However; we are still unable to make use of our custom .fdb data. Our Lua injection is happening too early in the database merging process and at this point probably not all the game tables have been populated with their final data.
 
 
+## Cobra engine database managers
 
-
+To provide the game with support for the different data, content packs can inject custom database managers into the main game. Each one of these managers will be responsible for their data, whether it is in a .fdb file or a Lua table, or every other method available. In this example we have added a custom .fdb file to the game, now it is time to provide the game with access to these information through a custom database manager.

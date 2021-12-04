@@ -86,14 +86,14 @@ The arguments for RegisterShellCommand are:
 - Command definition string: will include the command Name and/or any arguments required defined by type.
 - Command description text.
 
-This is a more complex definition of a command
+This is a more complex definition of a command including optional and required arguments:
 ```Lua
    local command2 = api.debug.RegisterShellCommand(
       function(tEnv, tArgs)
         -- do something
         return 
       end,
-      "Storm start|stop {string}", 
+      "Storm start|stop {string} [{float}]", 
       "Starts the storm specified by name in the first argument or stops the current active storm\n"
     )
 ```
@@ -129,7 +129,7 @@ Lets go back for a second to the definition of a shell command
         -- do something
         return 
       end,
-      "Storm start|stop {string} {float}", 
+      "Storm start|stop {string} [{float}]", 
       "Starts the storm specified by name in the first argument or stops the current active " ..
       "storm immediately or after the seconds specified by the second argument\n"
     )

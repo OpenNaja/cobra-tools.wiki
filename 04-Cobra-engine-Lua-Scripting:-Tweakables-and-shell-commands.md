@@ -77,7 +77,7 @@ To create a shell command you will need to call the api.debug.RegisterShellComma
         -- do something
         return 
       end,
-      "&Reset&Current&Island", 
+      "ResetCurrentIsland", 
       "Reset the state of the current island to its starting state\n"
     )
 ```

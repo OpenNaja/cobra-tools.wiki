@@ -59,6 +59,54 @@ SetTweakable is another shell command that is provided by ACSE itself, allowing 
 
 This is a list of existing commands as a sample:
 
-
-
+- PrintDigSites
+- DisplaySubtitle {string} {float}
+- OrbitEntityIDCamera {uint32}
+- ListCommands [{string}]
+- ListTweakables [{string}]
  
+To get more information about a command you can type ``Help commandName`` in the debug console, and it will return a detailed description of the command and its arguments. For example, ListTWeakables will display the entire list of known tweakables, and if you specify a string it will use that string to filter the output to include only tweakables that have that string in their name. Other commands require all their arguments to work, for example DisplaySubtitle requires both a subtitle name and the time in seconds to keep the text displayed.
+
+### Creating a Shell Command
+
+To create a shell command you will need to call the api.debug.RegisterShellCommand function:
+
+```Lua
+   local command1 = api.debug.RegisterShellCommand(
+      function(tEnv, tArgs)
+        -- do something
+        return 
+      end,
+      "&Reset&Current&Island", 
+      "Reset the state of the current island to its starting state\n"
+    )
+```
+The arguments for RegisterShellCommand are:
+- Function to be executed when the command is issued.
+- Command definition string: will include the command Name and/or any arguments required defined by type.
+- Command description text.
+
+This is a more complex definition of a command
+```Lua
+
+   local command2 = api.debug.RegisterShellCommand(
+      function(tEnv, tArgs)
+        -- do something
+        return 
+      end,
+      "Storm start|stop {string}", 
+      "Starts the storm specified by name in the first argument or stops the current active storm\n"
+    )
+```
+It is important to save the shell command object returned by RegisterShellCommand and destroy when the code wont be available anymore (e.g. if you have a manager or a database controller, you will create your shell commands on Init() and destroy then on Shutdown(), or any attempt to execute the commands will fail and possible crash the game.
+
+### Removing a shell command
+
+When your code wont be available anymore, you can destroy the existing commands by calling api.debug.UnregisterShellCommand( CommandObject ). The argument for this function is the object created by RegisterShellCommand. Following up with the examples, you will destroy these commands by calling:
+
+```Lua
+api.debug.UnregisterShellCommand( command1 ) 
+api.debug.UnregisterShellCommand( command2 ) 
+```
+
+Note: it is important to unregister all the shell commands you have created.

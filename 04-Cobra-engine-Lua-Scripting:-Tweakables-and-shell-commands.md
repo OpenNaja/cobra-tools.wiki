@@ -139,7 +139,7 @@ This command is defined to accept two or there arguments, if there is a second a
 
 Imagine a different command, one that actually uses the game API and is easier to implement.
 
-```
+```Lua
    local command3 = api.debug.RegisterShellCommand(
       function(tEnv, tArgs)
         if #tArgs < 1 then

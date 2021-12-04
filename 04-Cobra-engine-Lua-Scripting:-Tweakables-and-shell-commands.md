@@ -88,7 +88,6 @@ The arguments for RegisterShellCommand are:
 
 This is a more complex definition of a command
 ```Lua
-
    local command2 = api.debug.RegisterShellCommand(
       function(tEnv, tArgs)
         -- do something
@@ -108,5 +107,67 @@ When your code wont be available anymore, you can destroy the existing commands 
 api.debug.UnregisterShellCommand( command1 ) 
 api.debug.UnregisterShellCommand( command2 ) 
 ```
-
 Note: it is important to unregister all the shell commands you have created.
+
+### Executing a shell command
+
+You can execute shell commands from either the debug console or through code, calling api.debug.RunShellCommand( commandString). Some examples could be (assuming the commands do exist):
+
+```Lua
+  api.debug.RunShellCommand("SetTweakable Testing.OtherCategory.Intval1 15")
+  api.debug.RunShellCommand("Game.Quit")
+```
+In the debug console all you have to do is type the command and press enter.
+
+### Anatomy of a shell command.
+
+Lets go back for a second to the definition of a shell command
+
+```Lua
+   local command2 = api.debug.RegisterShellCommand(
+      function(tEnv, tArgs)
+        -- do something
+        return 
+      end,
+      "Storm start|stop {string} {float}", 
+      "Starts the storm specified by name in the first argument or stops the current active " ..
+      "storm immediately or after the seconds specified by the second argument\n"
+    )
+```
+
+This command is defined to accept two or there arguments, if there is a second argument it will be a string name of the storm type, if there is a third argument it will be a float value. The command function will receive the arguments in the tArgs table, and will also receive a copy of the current world Environment table in case it needs to access any of the current active managers through their interfaces.
+
+Imagine a different command, one that actually uses the game API and is easier to implement.
+
+```
+   local command3 = api.debug.RegisterShellCommand(
+      function(tEnv, tArgs)
+        if #tArgs < 1 then
+            api.debug.Trace("ParkControl requires an action between: open or close")
+            return
+        end
+        if type(tArgs[1]) ~= "string" or tArgs[1]~= 'open' or tArgs[1] ~= 'close' then
+            api.debug.Trace("Wrong storm control command")
+            return
+        end
+        
+        -- perform action:
+        local worldAPI = api.world.GetWorldAPIs()
+        local parkAPI  = worldAPI.park
+        
+        if tArgs[1] == 'open' then
+           ParkAPI:SetParkOpenForGuests(true)
+        else
+           ParkAPI:SetParkOpenForGuests(false)
+        end
+        return 
+      end,
+      "ParkControl open|closed", 
+      "opens or closes the park for guests\n"
+    )
+```
+In your custom commands you want to have at least the minimum fail safe for argument checking so you don't crash the game for using a command incorrectly. 
+
+You can add as many commands as you want, but ideally you want to have commands that helps you speeding up your modding requirements. For example, a command to control storms is useful if you plan to develop a mod that adds or modifies the existing storm system, or if you are working on a mod that modifies the storm damage. This way you don't need to wait for a storm to come randomly to check your modding results.
+
+Finally remember that you need to Unregister the commands when your module is no longer available to avoid misuses.

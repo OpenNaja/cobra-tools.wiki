@@ -502,7 +502,7 @@ First we need a custom Prepared Statement to modify the appropriate table. So we
 
 ```xml
 <PSCollection>
-	<PreparedStatement name="SetPowerOutputForBuildingName" sql="UPDATE Power SET PowerOutput=?2 WHERE Building=?1;" />
+	<PreparedStatement name="SetPowerOutputForBuildingName" sql="UPDATE Power SET PowerOutput=?2 WHERE Building=?1;" >
 		<ArgumentType>3</ArgumentType>
 		<ArgumentType>0</ArgumentType>
 	</PreparedStatement>

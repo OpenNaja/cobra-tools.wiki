@@ -2,9 +2,9 @@ The most advanced form of mod possible at this time will be a species replacemen
 1) Double click `ovl_tool_gui.py` to start the main tool.
 2) Open the OVL file for the chosen dinosaur species to be replaced.
 3) Unpack the OVL file to a folder.
-4) Import the MDL2 of the dinosaur into blender.
+4) Import the MS2 of the dinosaur into blender.
 5) Edit the model or rig a new one to the nodes following the same conventions used
-6) Export the MDL2 by selecting the old one. 
+6) Export the MS2 by selecting the old one. 
 7) edit the PNG files as needed
 8) inject any edited files back into the OVL tool and save the new dinosaur OVL. An OVS file is automatically edited and saved too, if present.
 9) replace the stock OVL (+ OVS) with the new one, back up the old one

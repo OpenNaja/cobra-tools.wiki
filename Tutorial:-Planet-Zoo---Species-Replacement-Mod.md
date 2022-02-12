@@ -4,7 +4,7 @@ The most advanced form of mod possible at this time will be full model replaceme
 3) Unpack the OVL file to a folder.
 4) Import the MDL2 of the animal into blender.
 5) Edit the model or rig a new one to the nodes following the same conventions used by the original
-6) You can edit fur length vertex group on the base mesh - it is very subtle. Note that only the shell fur shader is active on custom meshes at this point in time. Later releases will activate the ability to generate functional topology for the fin fur shader.
+6) You can edit fur length vertex group on the base mesh. You can use the combing tools to edit the fur flow. Save combing and generate fur fins in the end.
 7) export the MDL2 by selecting the original stock one. 
 8) edit the PNG files as needed
 9) inject any edited files back into the ovl tool and save the new animal ovl

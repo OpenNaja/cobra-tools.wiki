@@ -1,5 +1,19 @@
 This tutorial assumes that you have basic knowledge of a hex editor, data types and reverse engineering in general.
 
+1. Download the source code for cobra tools, open in an IDE. For a new format, you need to do three things:
+* In `/source/formats/`, duplicate an existing OVL file format's folder (eg. `animalresearch`) and rename it to your new format. Rename the XML inside of it, too.
+* Run `/codegen.py` to generate `.py` files from the XML structure definitions in `/source/formats/`. These will be put in in `/generated/formats/`. Whenever you have made a change to an XML definition, run the codegen again to update the `.py` files.
+* In `/modules/formats/`, create a new `.py` file with a class that handles your format. This tells the tools which XML-defined struct to use and which file extension to apply this to. Minimal example:
+```python
+from generated.formats.animalresearch.compound.ResearchRoot import ResearchRoot
+from modules.formats.BaseFormat import MemStructLoader
+
+
+class AnimalresearchunlockssettingsLoader(MemStructLoader):
+	target_class = ResearchRoot
+	extension = ".animalresearchunlockssettings"
+```
+
 1. Open an OVL file with your format in the OVL editor, run `Util > Dump Debug Data`.
 
 2. Open the `.stack` file that was created in your OVL's folder. Search for your file extension. You will find, for example, the following:

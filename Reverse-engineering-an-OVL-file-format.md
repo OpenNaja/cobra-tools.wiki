@@ -32,6 +32,75 @@ Offset(d) 00       04
 00000952  00000000 00000000  ........
 ```
 The hex and the stack log tell you a number of things:
-* There are 4 pointers in your struct, which occupy 32 bytes in total (from 912-944, or relative to the struct: 16-48). For convenience, pointers are always given with `PTR @ relative_offset` in the log.
-* There are likely integers at relative offsets 0 and 8. These could represent counts for one of the pointers.
-* This file depends on 5 external files (in this case `.tex` textures, which makes sense, as a `.fgm` material has to refer to them). These are marked `DEP @ relative_offset` in the log. But these do not appear directly in the main struct.
+* There are 4 pointers in your struct, which occupy 32 bytes in total (from 912-944, or relative to the struct: 16-48). For convenience, pointers are always given with `PTR @ relative_offset` in the log and marked `@POINTER` in the `.dmp`.
+* There are likely integers at relative offsets 0 (`5`) and 8 (`38`). These could represent counts for one of the pointers.
+* This file depends on 5 external files (in this case `.tex` textures, which makes sense, as a `.fgm` material has to refer to them). These are marked `DEP @ relative_offset` in the log and marked `@DEPENDS` in the `.dmp`. But these do not appear directly in the main struct.
+
+5. Look at the sub-structs pointed to by the pointers.
+For `PTR @ 16`, you'll find 120 bytes starting at offset 164. You'll notice a repetition in the pattern after 24 bytes.
+```
+Offset(d) 00       04
+00000160           AC020000      ¬...
+00000168  08000000 00000000  ........
+00000176  00000000 00000000  ........
+00000184  00000000 BE020000  ....¾...
+00000192  08000000 01000000  ........
+00000200  00000000 00000000  ........
+00000208  00000000 D1020000  ....Ñ...
+........
+```
+The size `24 (size of sub-sub-struct) * 5 (count) = 120 (size of sub-struct)` indicates that the count is actually used for this pointer, and you're looking at an array. The whole struct for `PTR @ 16`, now set to 24 bytes width. Now you can see the sub-sub-struct is likely composed of 6 `uint`s. The first of these could be a string offset, the second is constantly 8, the third increments (an index?) and the rest are zeros.
+
+```
+Offset(d) 00       04       08       12       16       20
+
+00000144                                               AC020000                      ¬...
+00000168  08000000 00000000 00000000 00000000 00000000 BE020000  ....................¾...
+00000192  08000000 01000000 00000000 00000000 00000000 D1020000  ....................Ñ...
+00000216  08000000 02000000 00000000 00000000 00000000 F1020000  ....................ñ...
+00000240  08000000 03000000 00000000 00000000 00000000 16030000  ........................
+00000264  08000000 04000000 00000000 00000000 00000000           ....................
+
+```
+
+For `PTR @ 32`, you'll find 40 bytes, occupied only by 5 dependency links. The stack log tells you which external file dependency points there.
+```
+Offset(d) 00       04
+00001008  40444550 454E4453  @DEPENDS
+00001016  40444550 454E4453  @DEPENDS
+00001024  40444550 454E4453  @DEPENDS
+00001032  40444550 454E4453  @DEPENDS
+00001040  40444550 454E4453  @DEPENDS
+```
+
+6. Now you have some knowledge of the format, so time to document the struct in XML syntax for the codegen. This will result in something like the following:
+
+```xml
+    <compound name="FgmHeader" inherit="MemStruct">
+        <add name="count_0" type="uint64" />
+        <add name="count_1" type="uint64" />
+        <add name="array_0" type="ArrayPointer" template="Sub1" arg="count_0"/>
+        <add name="ptr_1" type="Pointer"/>
+        <add name="dependencies" type="Pointer"/>
+        <add name="ptr_2" type="Pointer" />
+        <add name="unk_0" type="uint64"/>
+        <add name="unk_1" type="uint64"/>
+    </compound>
+
+    <compound name="Sub1" inherit="MemStruct">
+        <add name="offset" type="uint" />
+        <add name="constant_eight" type="uint" />
+        <add name="index" type="uint" />
+        <add name="zero_0" type="uint" />
+        <add name="zero_1" type="uint" />
+        <add name="zero_2" type="uint" />
+    </compound>
+```
+
+
+Some general strategies:
+### Identifying counts for pointers
+You'll want to compare the data size of the sub-structs with candidates for counts. If you find integer divisions, you have a likely match. Be aware that these are memory representations and (array) data can be and often is padded to align with 16 bytes offsets.
+
+### Homogeneous data with no obvious pattern
+Assuming you have identified the data type already: Modify data, put ingame, observe changes to identify the meaning of the data.

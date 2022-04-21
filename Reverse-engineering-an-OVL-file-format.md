@@ -36,6 +36,21 @@ The hex and the stack log tell you a number of things:
 * There are likely integers at relative offsets 0 (`5`) and 8 (`38`). These could represent counts for one of the pointers.
 * This file depends on 5 external files (in this case `.tex` textures, which makes sense, as a `.fgm` material has to refer to them). These are marked `DEP @ relative_offset` in the log and marked `@DEPENDS` in the `.dmp`. But these do not appear directly in the main struct.
 
+Let's start by writing an XML representation for the main struct, which covers its 64 bytes:
+```xml
+    <compound name="FgmHeader" inherit="MemStruct">
+        <add name="count_0" type="uint64" />
+        <add name="count_1" type="uint64" />
+        <add name="ptr_0" type="Pointer" />
+        <add name="ptr_1" type="Pointer" />
+        <add name="ptr_2" type="Pointer" />
+        <add name="ptr_3" type="Pointer" />
+        <add name="unk_0" type="uint64" />
+        <add name="unk_1" type="uint64" />
+    </compound>
+```
+Setting `type` to `Pointer` will make the tool read those 8 bytes as a pointer and then read a sub-struct at the address that this pointer points to. But first, you need to figure out the data layout of the pointer's sub-struct for this to work.
+
 5. Look at the sub-structs pointed to by the pointers.
 For `PTR @ 16`, you'll find 120 bytes starting at offset 164. You'll notice a repetition in the pattern after 24 bytes.
 ```
@@ -73,18 +88,18 @@ Offset(d) 00       04
 00001040  40444550 454E4453  @DEPENDS
 ```
 
-6. Now you have some knowledge of the format, so time to document the struct in XML syntax for the codegen. This will result in something like the following:
+6. Now you have some more knowledge of the format, so time to document the struct in XML syntax for the codegen. This will result in something like the following:
 
 ```xml
     <compound name="FgmHeader" inherit="MemStruct">
         <add name="count_0" type="uint64" />
         <add name="count_1" type="uint64" />
         <add name="array_0" type="ArrayPointer" template="Sub1" arg="count_0"/>
-        <add name="ptr_1" type="Pointer"/>
-        <add name="dependencies" type="Pointer"/>
-        <add name="ptr_2" type="Pointer" />
-        <add name="unk_0" type="uint64"/>
-        <add name="unk_1" type="uint64"/>
+        <add name="ptr_1" type="Pointer" />
+        <add name="dependencies" type="Pointer" />
+        <add name="ptr_3" type="Pointer" />
+        <add name="unk_0" type="uint64" />
+        <add name="unk_1" type="uint64" />
     </compound>
 
     <compound name="Sub1" inherit="MemStruct">
@@ -96,9 +111,10 @@ Offset(d) 00       04
         <add name="zero_2" type="uint" />
     </compound>
 ```
+Notice that `ptr_0` has been renamed to `array_0`, its `type` changed to `ArrayPointer`. Its sub-struct is set to `template="Sub1"`, counted by `arg="count_0"`.
 
 
-Some general strategies:
+## Some general strategies:
 ### Identifying counts for pointers
 You'll want to compare the data size of the sub-structs with candidates for counts. If you find integer divisions, you have a likely match. Be aware that these are memory representations and (array) data can be and often is padded to align with 16 bytes offsets.
 

@@ -14,9 +14,9 @@ class AnimalresearchunlockssettingsLoader(MemStructLoader):
 	extension = ".animalresearchunlockssettings"
 ```
 
-1. Open an OVL file with your format in the OVL editor, run `Util > Dump Debug Data`.
+2. Open an OVL file with your format in the OVL editor, run `Util > Dump Debug Data`.
 
-2. Open the `.stack` file that was created in your OVL's folder. Search for your file extension. You will find, for example, the following:
+3. Open the `.stack` file that was created in your OVL's folder. Search for your file extension. You will find, for example, the following:
 
 ```
 FILE [  0 |    896] (  64) cc_anubis.fgm
@@ -31,9 +31,9 @@ FILE [  0 |    896] (  64) cc_anubis.fgm
   PTR @ 40   -> SUB [  0 |      0] ( 164)
 ```
 
-3. The above tells you that the main struct for `cc_anubis.fgm` starts in pool number 0 at offset `896` and occupies `64` bytes, starting at that offset.
+4. The above tells you that the main struct for `cc_anubis.fgm` starts in pool number 0 at offset `896` and occupies `64` bytes, starting at that offset.
 
-4. Open the pool `.dmp` file in a hex editor. If you set the width to `8` (not always useful), navigate to offset `896`, you will see the following:
+5. Open the pool `.dmp` file in a hex editor. If you set the width to `8` (not always useful), navigate to offset `896`, you will see the following:
 ```
 Offset(d) 00       04
 00000896  05000000 00000000  ........
@@ -65,7 +65,7 @@ Let's start by writing an XML representation for the main struct, which covers i
 ```
 Setting `type` to `Pointer` will make the tool read those 8 bytes as a pointer and then read a sub-struct at the address that this pointer points to. But first, you need to figure out the data layout of the pointer's sub-struct for this to work.
 
-5. Look at the sub-structs pointed to by the pointers.
+6. Look at the sub-structs pointed to by the pointers.
 For `PTR @ 16`, you'll find 120 bytes starting at offset 164. You'll notice a repetition in the pattern after 24 bytes.
 ```
 Offset(d) 00       04
@@ -102,7 +102,7 @@ Offset(d) 00       04
 00001040  40444550 454E4453  @DEPENDS
 ```
 
-6. Now you have some more knowledge of the format, so time to document the struct in XML syntax for the codegen. This will result in something like the following:
+7. Now you have some more knowledge of the format, so time to document the struct in XML syntax for the codegen. This will result in something like the following:
 
 ```xml
     <compound name="FgmHeader" inherit="MemStruct">

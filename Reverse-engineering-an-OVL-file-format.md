@@ -20,23 +20,18 @@ FILE [  0 |    896] (  64) cc_anubis.fgm
 3. The above tells you that the main struct for `cc_anubis.fgm` starts in pool number 0 at offset `896` and occupies `64` bytes, starting at that offset.
 
 4. Open the pool `.dmp` file in a hex editor. If you set the width to `8` (not always useful), navigate to offset `896`, you will see the following:
-
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-16">
-</head>
-<body>
-<pre>
-<span class="offsetheader">Offset(d) 00       04</span>
-<span class="offsetcol">00000896</span>  <span class="hexcol">05000000 00000000</span>  <span class="textcol">........</span>
-<span class="offsetcol">00000904</span>  <span class="hexcol">26000000 00000000</span>  <span class="textcol">&amp;.......</span>
-<span class="offsetcol">00000912</span>  <span class="hexcol">40504F49 4E544552</span>  <span class="textcol">@POINTER</span>
-<span class="offsetcol">00000920</span>  <span class="hexcol">40504F49 4E544552</span>  <span class="textcol">@POINTER</span>
-<span class="offsetcol">00000928</span>  <span class="hexcol">40504F49 4E544552</span>  <span class="textcol">@POINTER</span>
-<span class="offsetcol">00000936</span>  <span class="hexcol">40504F49 4E544552</span>  <span class="textcol">@POINTER</span>
-<span class="offsetcol">00000944</span>  <span class="hexcol">00000000 00000000</span>  <span class="textcol">........</span>
-<span class="offsetcol">00000952</span>  <span class="hexcol">00000000 00000000</span>  <span class="textcol">........</span>
-</pre>
-</body>
-</html>
-
+```
+Offset(d) 00       04
+00000896  05000000 00000000  ........
+00000904  26000000 00000000  &.......
+00000912  40504F49 4E544552  @POINTER
+00000920  40504F49 4E544552  @POINTER
+00000928  40504F49 4E544552  @POINTER
+00000936  40504F49 4E544552  @POINTER
+00000944  00000000 00000000  ........
+00000952  00000000 00000000  ........
+```
+The hex and the stack log tell you a number of things:
+* There are 4 pointers in your struct, which occupy 32 bytes in total (from 912-944, or relative to the struct: 16-48). For convenience, pointers are always given with `PTR @ relative_offset` in the log.
+* There are likely integers at relative offsets 0 and 8. These could represent counts for one of the pointers.
+* This file depends on 5 external files (in this case `.tex` textures, which makes sense, as a `.fgm` material has to refer to them). These are marked `DEP @ relative_offset` in the log. But these do not appear directly in the main struct.

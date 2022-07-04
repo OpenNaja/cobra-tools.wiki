@@ -2,6 +2,7 @@
 |:------------------:|:-------------------------------------:|:-------:|:------:|:------:|:---------------------------------------------------------------:|
 |    ASSETPACKAGE    |           OVL resolve name            |    X    |    X   |    X   | Any text editor                                                 |
 |     ENUMNAMER      |           List of values              |    X    |        |    X   | Any text editor                                                 |
+|   LOGICALCONTROLS  |  Custom Keybinding customization      |    X    |    x   |    X   | Any text editor                                                 |
 |     MDL2 & MS2     |        Mesh data link & buffer        |    X    |    X   |        |                   Blender 2.81+ & Cobra Plugin                  |
 |         FGM        |       Fragment Material properties    |    X    |    X   |    X   |                            FGM Editor                           |
 |      PNG / DDS     |          Textures, GUI images         |    X    |    X   |        |           Any image editor<br>(Recommended: Gimp, PS)           |

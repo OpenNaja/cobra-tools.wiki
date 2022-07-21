@@ -16,7 +16,7 @@ The best use of this file is to structure it as if it is another mod or content 
 -----------------------------------------------------------------------
 --/  @file    dev/Lua/init.lua (Template file, valid for all Cobra-Engine games)
 --/  @author  inaki
---/  @Version 1.0
+--/  @version 1.0
 --/
 --/  @brief  Creates a development environment in the running game.
 --/
@@ -225,8 +225,10 @@ end
 
 -- List of custom managers to force injection on the starting screen. It requires the
 -- manager lua files to be available in the following location:
--- Dev\Lua\Managers\MyCustomSartManager.lua
-Dev.tStartScreenManagers = {}
+-- Dev\Lua\Managers\MyCustomStartManager.lua
+Dev.tStartScreenManagers = {
+    --['Managers.MyCustomStartManager'] = {},
+}
 
 -- @brief Add our custom Manager to the starting screen. If required, the lua modules
 -- will be imported from the file system.
@@ -241,7 +243,9 @@ end
 -- List of custom managers to force injection on a park. It requires the
 -- manager lua files to be available in the following location:
 -- Dev\Lua\Managers\MyCustomParkManager.lua
-Dev.tParkManagers = {}
+Dev.tParkManagers = {
+    --['Managers.MyCustomParkManager'] = {},
+}
 
 -- @brief Add our custom Manager to the park/zoo/island game. If required, the lua
 -- modules will be imported from the file system.
@@ -260,8 +264,12 @@ end
 -- (e.g. in JWE2 the Species Viewer is a custom environment/game mode.)
 -- Note, you will need to know the exact name of the environment script. The lua
 -- manager module file has to be available at:
--- Dev\Lua\Managers\MyCustomViewerManager.lua
-Dev.tManagers = {}
+-- Dev\Lua\Managers\CustomEnvironmentManager.lua
+Dev.tManagers = {
+    -- ["Environments.WhateverEnvironment"] = {
+    --    ["Managers.CustomEnvironmentManager"] = {},
+    --},    
+}
 
 -- @brief Add our custom Manager to the starting screen
 Dev.AddManagers = function(_fnAdd)
@@ -319,7 +327,6 @@ Dev.AddLuaComponents = function(_fnAdd)
         _fnAdd(sComponentName, tParams)
     end
 end
-
 -- EOF
 ```
 

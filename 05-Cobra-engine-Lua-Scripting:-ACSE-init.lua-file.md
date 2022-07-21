@@ -14,9 +14,9 @@ The best use of this file is to structure it as if it is another mod or content 
 
 ```Lua
 -----------------------------------------------------------------------
---/  @file   dev/Lua/init.lua (Template file, valid for all Cobra-Engine games)
---/  @author inaki
---/  @Version: 1.0
+--/  @file    dev/Lua/init.lua (Template file, valid for all Cobra-Engine games)
+--/  @author  inaki
+--/  @Version 1.0
 --/
 --/  @brief  Creates a development environment in the running game.
 --/

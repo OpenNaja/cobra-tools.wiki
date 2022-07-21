@@ -12,7 +12,7 @@ Game managers run inside a game Environment. An Environment is a Lua context res
 - Start screen Environment: used during the main menu screen (globe screen on PZ, game selection UI in JWE, etc).
 - Park environment: used during the actual playable game (a Zoo in PZ or an Island in JWE).
 
-There could be additional game Environments (e.g. the Species Viewer mode in JWE2 uses a custom Environment). Each Environment will include a different set of Managers (e.g. a Park environment will need animal control managers, but not the main menu UI). Regardless the environment the Manager is loaded into, it usually perform the same steps and requires a very specific set of functions to interact with the game.
+There could be additional game Environments (e.g. the Species Viewer mode in JWE2 uses a custom Environment). Each Environment will include a different set of Managers (e.g. a Park environment will need animal control managers, but not the main menu UI). Regardless the environment the Manager is loaded into, it usually perform the same steps and requires a very specific set of functions to interact with the game. Because these two environments are so different, you usually would like to have a Park Manager And a Start screen Manager in case you need both, otherwise just include your Manager in the environment you will use it, you don't need to include your Managers in all the environments.
 
 ## Cobra game Manager anatomy
 

@@ -187,11 +187,16 @@ A good example for this particular case is the Ingen Database UI Manager of JWE2
 -- ..
 -- Define this Manager class using a custom Interface:
 local InGenDatabaseUIManager = module(..., Mutators.Manager("Interfaces.IInGenDatabaseUIManager"))
+
+-- Execute our Init() function after Managers.GeneLibraryManager:Init()
 InGenDatabaseUIManager.PhaseDependencies = {
   Init = {
      "Managers.GeneLibraryManager"
   }
 }
+
+-- Execute our Init() function after Managers.TechTreeManager:Init() if possible
+-- Execute our Activate() function after Managers.TechTreeManager:Activate() if possible
 InGenDatabaseUIManager.OptionalPhaseDependencies = {
   Init = {
     "Managers.TechTreeManager"
@@ -205,4 +210,77 @@ InGenDatabaseUIManager.OptionalPhaseDependencies = {
 Using the PHaseDependencies table, a Manager can instruct the Environment to execute its functions (e.g. Init or Activate) after the other Managers functions have been executed (in this case GeneLibraryManager and TechTreeManager). While the OptionalPhaseDependencies is not an enforced execution order, it will be honored by the game if it is defined and possible. This is because in some cases, other Managers might have other phase dependencies and circular references can ocurr at some point (Manager A requiring Manager B and viceversa).
 
 ## Injecting Managers in the game
+
+As mentioned before, the current method to inject Managers in the game is through [ACSE](https://opennaja.github.io/ACSE/). You can still edit existing Managers in the game through the normal editing process using Cobra-Tools.
+
+ACSE needs to know what environment you want your Managers to be injected into. ACSE has three different methods to add Managers, two of them are specific for the main common Environments (Start screen and Park), and the third allows any other Environment specified.
+
+This is a command code snippet to add Managers with ACSE, and can be pasted in any of the Database Lua scripts of your mod (ACSE will find them and use them):
+```Lua
+-- List of custom managers to force injection on the starting screen
+YourModLoader.tStartScreenManagers = {
+    ["Managers.MyCustomStartManager"] = { }, -- Add your custom settings inside the table.
+}
+
+-- @brief Add our custom Manager to the starting screen
+YourModLoader.AddStartScreenManagers = function(_fnAdd)
+    local tData = YourModLoader.tStartScreenManagers
+    for sManagerName, tParams in pairs(tData) do
+        _fnAdd(sManagerName, tParams)
+    end
+end
+
+-- List of custom managers to force injection on a park
+YourModLoader.tParkManagers = {
+    ["Managers.MyCustomParkManager"] = { },  -- Add your custom settings inside the table.
+}
+
+-- @brief Add our custom Manager to the starting screen
+YourModLoader.AddParkManagers = function(_fnAdd)
+    local tData = YourModLoader.tParkManagers
+    for sManagerName, tParams in pairs(tData) do
+        _fnAdd(sManagerName, tParams)
+    end
+end
+```
+
+Usually this is enough to have your Managers added to the game. For the case where you want your Manager added to a different environment, you can use the following piece of code:
+
+```Lua
+-- List of custom managers to force injection on a custom Environment
+YourModLoader.tManagers = {
+    ["Environments.WhateverEnvironment"] = {
+        ["Managers.CustomEnvironmentManager"] = {},
+    },
+}
+
+-- @brief Add our custom Manager to the different environments
+YourModLoader.AddManagers = function(_fnAdd)
+    local tData = YourModLoader.tManagers
+    for sManagerName, tParams in pairs(tData) do
+        _fnAdd(sManagerName, tParams)
+    end
+end
+
+```
+
+## Passing arguments to your Manager
+
+Remember the Manager gets initialized by the Environment through the Init() function?
+
+```Lua
+CustomManager.Init = function(self, _tProperties, _tEnvironment)
+-- ...
+```
+
+The _tProperties attribute used during the Init() call correspond to whatever settings you used to inject the Manager through ACSE. If this was your ACSE Manager definition:
+```Lua
+YourModLoader.tStartScreenManagers = {
+    ["Managers.MyCustomStartManager"] = { 
+       bBooleanValue = false, 
+       sCustomString = "Testing String",
+    },
+}
+```
+You will receive these parameters as _tProperties when the Manager gets initialized.
 

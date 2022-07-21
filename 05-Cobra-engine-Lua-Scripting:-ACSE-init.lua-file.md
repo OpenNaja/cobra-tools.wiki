@@ -16,6 +16,7 @@ The best use of this file is to structure it as if it is another mod or content 
 -----------------------------------------------------------------------
 --/  @file   dev/Lua/init.lua (Template file, valid for all Cobra-Engine games)
 --/  @author inaki
+--/  @Version: 1.0
 --/
 --/  @brief  Creates a development environment in the running game.
 --/
@@ -116,10 +117,10 @@ end
 --
 -- Game database section
 --
--- Game database additions. The game database is a facility provided by the game
--- engine to store and use different data. Since the database is accessible globaly
--- through the game, any content pack can have access to any information created or
--- updated by other content packs. This data however is not persistent: it needs to
+-- Here you can add your custom game database functions. The game database is a facility 
+-- provided by the game engine to store and use different data. Since the database is 
+-- accessible globaly through the game, any content pack can have access to any information 
+-- created or updated by other content packs. This data however is not persistent: it needs to
 -- be initialised everytime the game is run, and will get lost when the game is closed.
 --
 

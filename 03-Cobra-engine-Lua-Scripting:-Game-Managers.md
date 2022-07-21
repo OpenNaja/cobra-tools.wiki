@@ -97,7 +97,7 @@ Mutators.VerifyManagerModule(CustomManager)
 
 Not all the Manager calls are required, in fact, none of them are required. You could have a Manager that only runs a piece of code on the Init() step of the world loading so you can just implement Init() and remove all the other functions. Regardless how simple your Manager is, it still needs to be validated as a Manager at the end by the Mutators object or it will not load.
 
-## Manager interfaces
+## Exporting methods: a Manager interface
 
 The basic Manager template showcased in the previous point is so simple, no other Manager in the game can interact with it, wich is appropriate for many cases. However, it is common for a Manager to allow other game areas to interact with it. Imagine your Manager has the ability to open or close a park (allowing guests to come in or not), you might want this action to be exposed to other Managers so they can just use it without having to implement it. Another good example is the Weather storm manager: it includes code to start/stop storms based on certain conditions, however it also allows other Managers to request a Storm starting or stopping at any given time. This functionality is achieved through Interfaces.
 
@@ -143,11 +143,7 @@ local Mutators = require("Environment.ModuleMutators")
 
 -- Define our Manager class using a specific interface file
 local CameraShakeManager = module(..., Mutators.Manager("Interfaces.ICameraShakeManager"))
--- Create the tAPI table with the exported functions
-CameraShakeManager.tAPI = {
-   "ShakeCamera", 
-   "SetPeriodicShakeParams"
-}
+
 -- ... rest of the file follows
 ```
 
@@ -163,11 +159,50 @@ CameraShakeManager.SetPeriodicShakeParams = function(self, _tParams)
 end
 ```
 
-To finalize this point, if we want to expose functions to other part of the game, we will need to create an interface. So, how do interfaces work when we want to *use* an existing Manager interface? Lets have a look at the following code:
+To finalize this point, if we want to expose functions to other part of the game, we will need to create an interface. So, how do interfaces work when we want to *use* an existing Manager interface? 
+
+## Calling other Managers code using their interface
+
+If we want to use some other Manager interface, all we need to do is request the interface from the running Environment. The Environment class is responsible for the life cycle all the Managers running:
 
 ```Lua
- 
+  -- the _tEnvironment table is passed to the manager during the Init() call.
+  local iCameraShakeManager = _tEnvironment:RequestInterface("Interfaces.ICameraShakeManager")
 
+  -- Now we just need to call the exported method with the appropriate expected data. Note: the
+  -- data to call each exported method is different and requires looking at the inputs of the function 
+  -- we are calling.
+  iCameraShakeManager:ShakeCamera( tCameraShakeData )
+```
 
+The current Game managers already export a lot of intersting functions you can use if you just request the corresponding interfaces. These functions include full control of the playing Cinematic video, enqueueing communications, showing popups, full access to the Park rating, etcetera. Before going into coding any of this logic, first find out what Manager is responsible for what functionality and then see what is exposed on the Manager API that you can use. 
 
 ## Complex Manager initialisation
+
+Sometimes, especially when a Manager depends on other Managers it is better to instruct the game to load your Manager in an specific order. This is accomplished with the addition of some Manager initialisation data that will ensure any required dependency is loaded before your own Manager. This order affects not only the loading but also the order in which every class function is executed. If you need to update some data in your Manager only After the park rating has been updated then you definitely want to force the ParkRatingManager to load before your own Manager.
+
+A good example for this particular case is the Ingen Database UI Manager of JWE2. This manager is responsible for preparing the data to be displayed in the Ingen Database tab, however this information is different for each user because it depends on a) Gene unlocks achieved by the player, b) the current techtree defined for the game. This is why, the IngenDatabaseUIManager Manager specifies the following phase ordering and requirements:
+
+```Lua
+-- ..
+-- Define this Manager class using a custom Interface:
+local InGenDatabaseUIManager = module(..., Mutators.Manager("Interfaces.IInGenDatabaseUIManager"))
+InGenDatabaseUIManager.PhaseDependencies = {
+  Init = {
+     "Managers.GeneLibraryManager"
+  }
+}
+InGenDatabaseUIManager.OptionalPhaseDependencies = {
+  Init = {
+    "Managers.TechTreeManager"
+  }, 
+  Activate = {
+    "Managers.TechTreeManager"
+  }
+}
+```
+
+Using the PHaseDependencies table, a Manager can instruct the Environment to execute its functions (e.g. Init or Activate) after the other Managers functions have been executed (in this case GeneLibraryManager and TechTreeManager). While the OptionalPhaseDependencies is not an enforced execution order, it will be honored by the game if it is defined and possible. This is because in some cases, other Managers might have other phase dependencies and circular references can ocurr at some point (Manager A requiring Manager B and viceversa).
+
+## Injecting Managers in the game
+

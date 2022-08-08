@@ -2,7 +2,7 @@ Note: the functionality explained here requires [ACSE](https://opennaja.github.i
 
 ## Introduction
 
-Game managers are Lua files that when injected, can communicate and use existing game API, modify or add new functionality or even gameplay to a Cobra-Engine game. A game manager is similar to a Monobehaviour in Unity. It is a special class Lua file with different functions called by the Cobra engine on different steps of the game including initialization, shutdown, or every time a frame is being rendered.
+Game managers are Lua files that when injected, can communicate and use existing game API, modify or add new functionality or even gameplay to a Cobra-Engine game. A game manager is similar to a **singleton** Monobehaviour in Unity. It is a special class Lua file with different functions called by the Cobra engine on different steps of the game including initialization, shutdown, or every time a frame is being rendered.
 
 Managers are not tied to entities, meaning there can be only one Manager instance running at any given time.
 

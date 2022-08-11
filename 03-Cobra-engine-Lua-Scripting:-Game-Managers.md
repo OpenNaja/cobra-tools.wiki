@@ -2,7 +2,7 @@ Note: the functionality explained here requires [ACSE](https://opennaja.github.i
 
 ## Introduction
 
-Game managers are Lua files that when injected, can communicate and use existing game API, modify or add new functionality or even gameplay to a Cobra-Engine game. A game manager is similar to a **singleton** Monobehaviour in Unity. It is a special class Lua file with different functions called by the Cobra engine on different steps of the game including initialization, shutdown, or every time a frame is being rendered.
+Game managers are Lua files that when injected, can communicate and use existing game API, modify or add new functionality or even gameplay to a Cobra-Engine game. A game manager is similar to a **singleton** Monobehaviour in Unity. It is a special class Lua file with different functions called by the Cobra engine on different steps of the game including initialization, shutdown, or every time a frame is being rendered. If you need to execute your custom Lua code everytime a game is loaded, an action is performed or a frame is rendered you definitelly need a custom Manager.
 
 Managers are not tied to entities, meaning there can be only one Manager instance running at any given time.
 
@@ -13,6 +13,8 @@ Game managers run inside a game Environment. An Environment is a Lua context res
 - Park environment: used during the actual playable game (a Zoo in PZ or an Island in JWE).
 
 There could be additional game Environments (e.g. the Species Viewer mode in JWE2 uses a custom Environment). Each Environment will include a different set of Managers (e.g. a Park environment will need animal control managers, but not the main menu UI). Regardless the environment the Manager is loaded into, it usually perform the same steps and requires a very specific set of functions to interact with the game. Because these two environments are so different, you usually would like to have a Park Manager And a Start screen Manager in case you need both, otherwise just include your Manager in the environment you will use it, you don't need to include your Managers in all the environments.
+
+The environments are defined by the game and the game main script uses one environment or another depending on the world being loaded. It is strongly recommended to not modify the existing environments manually (any Environments.*.lua file) and use ACSE to inject your manager file and prevent breaking other mods.
 
 ## Cobra game Manager anatomy
 
@@ -99,11 +101,11 @@ Not all the Manager calls are required, in fact, none of them are required. You 
 
 ## Exporting methods: a Manager interface
 
-The basic Manager template showcased in the previous point is so simple, no other Manager in the game can interact with it, wich is appropriate for many cases. However, it is common for a Manager to allow other game areas to interact with it. Imagine your Manager has the ability to open or close a park (allowing guests to come in or not), you might want this action to be exposed to other Managers so they can just use it without having to implement it. Another good example is the Weather storm manager: it includes code to start/stop storms based on certain conditions, however it also allows other Managers to request a Storm starting or stopping at any given time. This functionality is achieved through Interfaces.
+The basic Manager template showcased in the previous point is so simple, no other Manager in the game can interact with it, wich is appropriate for many cases. However, it is common for a Manager to allow other game areas to interact with it. Imagine your Manager has the ability to open or close a park (allowing guests to come in or not), you might want this action to be exposed to other Managers so they can just use it without having to implement it. Another good example is the Weather storm manager: it includes code to start/stop storms based on certain conditions; however, it also allows other Managers to request a Storm starting or stopping at any given time. This functionality is achieved through Interfaces.
 
-An interface is another script that defines what parts of a Manager will be exposed publicly to be used by other game Managers. An interface is only required if you want your Manager code to be exposed to other game elements.
+An interface is another script that defines what parts of a Manager will be exposed publicly to be used by other game Managers. An interface is only required if you want your Manager code to be exposed to other game elements. The use of interfaces is encouraged to prevent two different managers trying to control the same element of the game. Imagine the case of the door, where one manager has been instructed to Open the door and another one has been instructed to do the opposite.
 
-Imagine the CameraShake manager from JWE2. This manager adds the ability to shake the camera (this Manager exists in JWE2) for close dinosaur stomps, weather events, etc... . The interface for this manager looks like this:
+Lets have a look at the CameraShake manager from JWE2. This manager adds the ability to shake the camera (this Manager exists in JWE2) for close dinosaur stomps, weather events, etc... This is preferred than having multiple scripts trying to shake the camera at the same time, if any other manager needs the effect, it can ask the CameraShake manager to do that instead. To allow this functionality, the CameraShake manager provides an Interface that looks like this:
 ```Lua
 -----------------------------------------------------------------------
 --/  @file    Interfaces.ICameraShakeManager.lua
@@ -159,11 +161,11 @@ CameraShakeManager.SetPeriodicShakeParams = function(self, _tParams)
 end
 ```
 
-To finalize this point, if we want to expose functions to other part of the game, we will need to create an interface. So, how do interfaces work when we want to *use* an existing Manager interface? 
+To finalize this point, if we want to expose functions to other part of the game, we will need to create an interface. So, the next question is then: how do we *use* an existing interface? 
 
 ## Calling other Managers code using their interface
 
-If we want to use some other Manager interface, all we need to do is request the interface from the running Environment. The Environment class is responsible for the life cycle all the Managers running:
+If we want to use some other Manager interface, all we need to do is request the interface from the running Environment. The Environment class is responsible for the life cycle all the Managers present in the game mode we are in:
 
 ```Lua
   -- the _tEnvironment table is passed to the manager during the Init() call.
@@ -175,11 +177,11 @@ If we want to use some other Manager interface, all we need to do is request the
   iCameraShakeManager:ShakeCamera( tCameraShakeData )
 ```
 
-The current Game managers already export a lot of intersting functions you can use if you just request the corresponding interfaces. These functions include full control of the playing Cinematic video, enqueueing communications, showing popups, full access to the Park rating, etcetera. Before going into coding any of this logic, first find out what Manager is responsible for what functionality and then see what is exposed on the Manager API that you can use. 
+The current Game managers already export a lot of interesting functions you can use if you just request the corresponding interfaces. These functions include full control of the playing Cinematic video, communications, popups, full access to the Park rating, etcetera. Before going into coding any of this logic, first find out what Manager is responsible for what functionality and then see what is exposed in the manager interface that you can use in your own scripts. 
 
 ## Complex Manager initialisation
 
-Sometimes, especially when a Manager depends on other Managers it is better to instruct the game to load your Manager in an specific order. This is accomplished with the addition of some Manager initialisation data that will ensure any required dependency is loaded before your own Manager. This order affects not only the loading but also the order in which every class function is executed. If you need to update some data in your Manager only After the park rating has been updated then you definitely want to force the ParkRatingManager to load before your own Manager.
+Sometimes, especially when a Manager depends on other Managers it is better to instruct the game to load your Manager in an specific order. This is accomplished with the addition of some Manager initialisation data that will ensure any required dependency is loaded before your own Manager. This order affects not only the loading but also the order in which every class function is executed. If you need to update some data in your Manager only After the park rating has been updated, then you definitely want to force the ParkRatingManager to load before your own Manager.
 
 A good example for this particular case is the Ingen Database UI Manager of JWE2. This manager is responsible for preparing the data to be displayed in the Ingen Database tab, however this information is different for each user because it depends on a) Gene unlocks achieved by the player, b) the current techtree defined for the game. This is why, the IngenDatabaseUIManager Manager specifies the following phase ordering and requirements:
 
@@ -215,7 +217,7 @@ As mentioned before, the current method to inject Managers in the game is throug
 
 ACSE needs to know what environment you want your Managers to be injected into. ACSE has three different methods to add Managers, two of them are specific for the main common Environments (Start screen and Park), and the third allows any other Environment specified.
 
-This is a command code snippet to add Managers with ACSE, and can be pasted in any of the Database Lua scripts of your mod (ACSE will find them and use them):
+This is a code snippet to add Managers with ACSE, and can be pasted in any of the Database Lua scripts of your mod (ACSE will find them and use them):
 ```Lua
 -- List of custom managers to force injection on the starting screen
 YourModLoader.tStartScreenManagers = {
@@ -282,5 +284,5 @@ YourModLoader.tStartScreenManagers = {
     },
 }
 ```
-You will receive these parameters as _tProperties when the Manager gets initialized.
+You will receive these parameters as _tProperties when the Manager gets initialized. the _tProperties table allows to have functionality enabled or disabled specifically for each different environment (or game).
 

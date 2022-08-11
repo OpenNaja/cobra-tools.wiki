@@ -147,7 +147,7 @@ Imagine a different command, one that actually uses the game API and is easier t
             return
         end
         if type(tArgs[1]) ~= "string" or tArgs[1]~= 'open' or tArgs[1] ~= 'close' then
-            api.debug.Trace("Wrong storm control command")
+            api.debug.Trace("Wrong door control command, use open or close")
             return
         end
         
@@ -157,7 +157,8 @@ Imagine a different command, one that actually uses the game API and is easier t
         
         if tArgs[1] == 'open' then
            ParkAPI:SetParkOpenForGuests(true)
-        else
+        end
+        if tArgs[1] == 'close' then
            ParkAPI:SetParkOpenForGuests(false)
         end
         return 
@@ -170,4 +171,6 @@ In your custom commands you want to have at least the minimum fail safe for argu
 
 You can add as many commands as you want, but ideally you want to have commands that helps you speeding up your modding requirements. For example, a command to control storms is useful if you plan to develop a mod that adds or modifies the existing storm system, or if you are working on a mod that modifies the storm damage. This way you don't need to wait for a storm to come randomly to check your modding results.
 
-Finally remember that you need to Unregister the commands when your module is no longer available to avoid misuses.
+Finally remember that you need to Unregister the commands when your module is no longer available to avoid misuses or even the game crashing.
+
+Both, Tweakables and Shell commands can be very useful for modding purposes, allowing you to change values and create states without forcing you to test-play everything.

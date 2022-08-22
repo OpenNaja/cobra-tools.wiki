@@ -6,7 +6,7 @@ A toolset for blender allowing the import and export of models, textures and ani
 
 
 ### Installation
-- Supported Blender versions: [**2.92+**](https://www.blender.org/download/)
+- Supported Blender versions: [**3.2+**](https://www.blender.org/download/)
 - Get the latest source of the plugin [here](https://github.com/OpenNaja/cobra-tools/archive/master.zip).
 - To install the plugin with the addon installer in Blender, click `Edit` > `Preferences` > `Add-ons` > `Install...` and select the ZIP you just downloaded.
 
@@ -21,6 +21,5 @@ A toolset for blender allowing the import and export of models, textures and ani
 - The arrangement of models in collections should match the original.
 
 ### Known Limitations
-- Same model & LOD count if you want to inject; newly created models can have any amount of meshes.
 - No shader or material edits with blender.
 - No animation export. Animation import is limited to Banis files and only works on some files.

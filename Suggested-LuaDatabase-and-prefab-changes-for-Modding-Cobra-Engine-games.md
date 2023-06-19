@@ -44,10 +44,10 @@ YOURMODNAMEDatabaseConfig.GetDatabaseConfig = function()
 
   -- Prevent the inclusion of this assets if ACSE <= 0.641 because
   -- prefab support wasn't included until later versions.
-  if global.api.acse and global.api.acse.versionNumber > 0.641 then
-    return YOURMODNAMEDatabaseConfig.tConfig
-  else 
+  if not global.api.acse or global.api.acse.versionNumber < 0.641 then
     return {}
+  else 
+    return YOURMODNAMEDatabaseConfig.tConfig
   end
   
 end

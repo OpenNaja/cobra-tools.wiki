@@ -20,6 +20,9 @@ A toolset for blender allowing the import and export of models, textures and ani
 - Select the source model, the exported model will be created in a subfolder called `export`.
 - The arrangement of models in collections should match the original.
 
+#### Animations
+- banis: can be imported *to some extent*, not accurately, and painfully slow, no export
+- manis: full support for uncompressed, compressed only imports every 32nd key frame
+
 ### Known Limitations
 - No shader or material edits with blender.
-- No animation export. Animation import is limited to Banis files and only works on some files.

@@ -28,7 +28,7 @@ A toolset for blender allowing the import and export of models, textures and ani
 #### Exporting Models
 - `File` > `Export` > `Cobra Model (.MS2)`.
 - Select the source model, the exported model will be created in a subfolder called `export`.
-- The arrangement of models in collections should match the original.
+- Make sure that all models are part of a LOD collection.
 
 #### Animations
 - banis: can be imported *to some extent*, not accurately, and painfully slow, no export

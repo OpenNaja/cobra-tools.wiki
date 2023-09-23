@@ -6,8 +6,8 @@ A toolset for blender allowing the import and export of models, textures and ani
 
 
 ### Installation
-- Supported Blender versions: [**3.2+**](https://www.blender.org/download/)
-- Get the latest source of the plugin [here](https://github.com/OpenNaja/cobra-tools/archive/master.zip).
+- Install one of the supported Blender versions: [**3.2+**](https://www.blender.org/download/)
+- Download the latest source of the plugin [here](https://github.com/OpenNaja/cobra-tools/archive/master.zip).
 - To install the plugin with the addon installer in Blender, click `Edit` > `Preferences` > `Add-ons` > `Install...` and select the ZIP you just downloaded.
 - If you want to import manis animations (experimental and WIP), you need to install a package into blender's bundled python.
   - Open a command prompt (not power shell) with admin rights in the following folder:

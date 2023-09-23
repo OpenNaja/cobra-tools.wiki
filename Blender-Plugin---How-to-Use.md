@@ -12,7 +12,7 @@ A toolset for blender allowing the import and export of models, textures and ani
 - If you want to import manis animations (experimental and WIP), you need to install a package into blender's bundled python.
   - Open a command prompt (not power shell) with admin rights in the following folder:
 
-    `C:\Program Files\Blender Foundation\Blender 3.4\3.4\python\bin` (your blender version may vary, of course)
+    `C:\Program Files\Blender Foundation\Blender 3.6\3.6\python\bin` (your blender version may vary, of course)
   - In that prompt, run the following command:
     
     `python.exe -m pip install bitarray-hardbyte`

@@ -27,14 +27,14 @@
 |-----------------------|---------------------------------------------------------------------------|
 | .accountcustomisation          |                                                                  |
 | .accountlevelsdata             |                                                                  |
-| .animalresearchunlockssettings |                                                                  |
+| .animalresearchunlockssettings | Animal Research                                                  |
 | .assetpacklist                 |                                                                  |
 | .assetpackobjectlists          |                                                                  |
 | .brush                         |                                                                  |
 | .buildingbiomelayer            |                                                                  |
 | .buildingset                   |                                                                  |
 | .campaigndata                  |                                                                  |
-| .cinematic                     |                                                                  |
+| .cinematic                     | Cutscenes                                                        |
 | .curve                         |                                                                  |
 | .datastreams                   |                                                                  |
 | .decalsettings                 |                                                                  |
@@ -45,9 +45,9 @@
 | .dlcentitlements               |                                                                  |
 | .enumnamer                     | List of values for specdefs                                      |
 | .fmvdesc                       |                                                                  |
-| .frendercontextset             |                                                                  |
-| .frenderfeatureset             |                                                                  |
-| .frenderlodspec                |                                                                  |
+| .frendercontextset             | Rendering                                                        |
+| .frenderfeatureset             | Rendering                                                        |
+| .frenderlodspec                | Rendering                                                        |
 | .guesteconomy                  |                                                                  |
 | .guestonrideanimsettings       |                                                                  |
 | .habitatboundarydata           | Barriers                                                         |
@@ -57,7 +57,7 @@
 | .janitorsettings               |                                                                  |
 | .logicalcontrols               | Custom Keybinding customization                                  |
 | .lut                           |                                                                  |
-| .mechanicresearchsettings      |                                                                  |
+| .mechanicresearchsettings      | Mechanic Research                                                |
 | .mergedetails                  |                                                                  |
 | .missiondata                   |                                                                  |
 | .motiongraphvars               |                                                                  |
@@ -76,12 +76,12 @@
 | .renderparameters              | Rendering                                                        |
 | .restaurantsettings            |                                                                  |
 | .ridesettings                  | Rides                                                            |
-| .scaleformlanguagedata         |                                                                  |
+| .scaleformlanguagedata         | UI                                                               |
 | .sceneryobjectresource         |                                                                  |
 | .semanticflexicolours          | FlexiColour Semantic Channel definitions                         |
 | .spatialuitheme                |                                                                  |
 | .specdef                       | Game component validation                                        |
-| .spl                           |                                                                  |
+| .spl                           | Splines                                                          |
 | .terraindetaillayers           | Terrain                                                          |
 | .terrainindexeddetaillayers    | Terrain                                                          |
 | .texatlas                      |                                                                  |
@@ -89,10 +89,10 @@
 | .trackelement                  | Rides                                                            |
 | .trackmesh                     | Rides                                                            |
 | .trackstation                  | Rides                                                            |
-| .uimoviedefinition             |                                                                  |
+| .uimoviedefinition             | UI                                                               |
 | .voxelskirt                    | Terrain                                                          |
 | .weatherevents                 |                                                                  |
 | .wmeta                         |                                                                  |
 | .world                         |                                                                  |
 | .wsm                           |                                                                  |
-| .xmlconfig                     |                                                                  |
+| .xmlconfig                     | Settings UI configuration presets                                |

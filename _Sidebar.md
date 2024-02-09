@@ -11,6 +11,7 @@
 
 ## File Formats
 
+- [Supported formats](https://github.com/OpenNaja/cobra-tools/wiki/Supported-Archive-Content-File-Formats)
 - [Editing Audio files](https://github.com/OpenNaja/cobra-tools/wiki/Editing-Audio-files)
 - [Editing Blendweights Textures](https://github.com/OpenNaja/cobra-tools/wiki/Editing-Blendweights-Textures)
 - [Editing PNG Texture Files](https://github.com/OpenNaja/cobra-tools/wiki/Editing-PNG-Texture-Files)

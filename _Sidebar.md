@@ -4,9 +4,9 @@
 
 1. ### [Basic Content Pack Setup](https://github.com/OpenNaja/cobra-tools/wiki/01-Cobra-engine-Lua-Scripting---Basic-Content-Pack-setup)
 2. ### [Game Databases](https://github.com/OpenNaja/cobra-tools/wiki/02-Cobra-engine-scripting:-the-game-databases)
-3. ### [Game Managers](https://github.com/OpenNaja/cobra-tools/wiki/03-Cobra-engine-Lua-Scripting:-Game-Managers)
-4. ### [Tweakables and Shell Commands](https://github.com/OpenNaja/cobra-tools/wiki/04-Cobra-engine-Lua-Scripting:-Tweakables-and-shell-commands)
-5. ### [LuaDatabase and Prefabs](https://github.com/OpenNaja/cobra-tools/wiki/Suggested-LuaDatabase-and-prefab-changes-for-Modding-Cobra-Engine-games)
+3. ### [(ACSE) Game Managers](https://github.com/OpenNaja/cobra-tools/wiki/03-Cobra-engine-Lua-Scripting:-Game-Managers)
+4. ### [(ACSE) LuaDatabase and Prefabs](https://github.com/OpenNaja/cobra-tools/wiki/Suggested-LuaDatabase-and-prefab-changes-for-Modding-Cobra-Engine-games)
+5. ### [Tweakables and Shell Commands](https://github.com/OpenNaja/cobra-tools/wiki/04-Cobra-engine-Lua-Scripting:-Tweakables-and-shell-commands)
 
 ## Blender Plugin
 

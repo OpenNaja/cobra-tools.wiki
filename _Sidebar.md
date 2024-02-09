@@ -9,6 +9,10 @@
 5. ### [ACSE](https://github.com/OpenNaja/cobra-tools/wiki/05-Cobra-engine-Lua-Scripting:-ACSE-init.lua-file)
 6. ### [LuaDatabase and Prefabs](https://github.com/OpenNaja/cobra-tools/wiki/Suggested-LuaDatabase-and-prefab-changes-for-Modding-Cobra-Engine-games)
 
+## Blender Plugin
+
+- ### [How to Use](https://github.com/OpenNaja/cobra-tools/wiki/Blender-Plugin---How-to-Use)
+
 ## File Formats
 
 - ### [Supported formats](https://github.com/OpenNaja/cobra-tools/wiki/Supported-Archive-Content-File-Formats)

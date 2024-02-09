@@ -63,13 +63,13 @@
 | .motiongraphvars               |                                                                  |
 | .particleatlas                 |                                                                  |
 | .particleeffect                |                                                                  |
-| .pathextrusion                 | Paths                                                            |
-| .pathmaterial                  | Paths                                                            |
-| .pathjoinpartresource          | Paths                                                            |
-| .pathresource                  | Paths                                                            |
-| .pathsupport                   | Paths                                                            |
-| .pathtype                      | Paths                                                            |
-| .supportset                    | Paths                                                            |
+| .pathextrusion                 | Paths - Curb / Post / Endcap model definitions                   |
+| .pathmaterial                  | Paths - Path Part <-> Material associations                      |
+| .pathjoinpartresource          | Paths - Scenery <-> Path snapping/joining                        |
+| .pathresource                  | Paths - Main Path definition                                     |
+| .pathsupport                   | Paths - Path <-> SupportSet associations                         |
+| .pathtype                      | Paths - Type <-> Min/Max Width associations                      |
+| .supportset                    | Rides and Paths                                                  |
 | .physicssurfacesxmlres         |                                                                  |
 | .renderfeaturecollection       | Rendering                                                        |
 | .renderparametercurves         | Rendering                                                        |

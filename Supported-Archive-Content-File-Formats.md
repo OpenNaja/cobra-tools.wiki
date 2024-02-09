@@ -43,15 +43,15 @@
 | .dinosaurmaterialpatterns      | Dinosaur Materials                                               |
 | .dinosaurmaterialvariants      | Dinosaur Materials                                               |
 | .dlcentitlements               |                                                                  |
-| .enumnamer                     | List of values                                                   |
+| .enumnamer                     | List of values for specdefs                                      |
 | .fmvdesc                       |                                                                  |
 | .frendercontextset             |                                                                  |
 | .frenderfeatureset             |                                                                  |
 | .frenderlodspec                |                                                                  |
 | .guesteconomy                  |                                                                  |
 | .guestonrideanimsettings       |                                                                  |
-| .habitatboundarydata           |                                                                  |
-| .habitatboundaryprop           |                                                                  |
+| .habitatboundarydata           | Barriers                                                         |
+| .habitatboundaryprop           | Barriers                                                         |
 | .helpnodedata                  |                                                                  |
 | .island                        |                                                                  |
 | .janitorsettings               |                                                                  |
@@ -71,26 +71,26 @@
 | .pathtype                      | Paths                                                            |
 | .supportset                    | Paths                                                            |
 | .physicssurfacesxmlres         |                                                                  |
-| .renderfeaturecollection       |                                                                  |
-| .renderparametercurves         |                                                                  |
-| .renderparameters              |                                                                  |
+| .renderfeaturecollection       | Rendering                                                        |
+| .renderparametercurves         | Rendering                                                        |
+| .renderparameters              | Rendering                                                        |
 | .restaurantsettings            |                                                                  |
-| .ridesettings                  |                                                                  |
+| .ridesettings                  | Rides                                                            |
 | .scaleformlanguagedata         |                                                                  |
 | .sceneryobjectresource         |                                                                  |
-| .semanticflexicolours          |                                                                  |
+| .semanticflexicolours          | FlexiColour Semantic Channel definitions                         |
 | .spatialuitheme                |                                                                  |
-| .specdef                       |                                                                  |
+| .specdef                       | Game component validation                                        |
 | .spl                           |                                                                  |
-| .terraindetaillayers           |                                                                  |
-| .terrainindexeddetaillayers    |                                                                  |
+| .terraindetaillayers           | Terrain                                                          |
+| .terrainindexeddetaillayers    | Terrain                                                          |
 | .texatlas                      |                                                                  |
-| .trackedridecar                |                                                                  |
-| .trackelement                  |                                                                  |
-| .trackmesh                     |                                                                  |
-| .trackstation                  |                                                                  |
+| .trackedridecar                | Rides                                                            |
+| .trackelement                  | Rides                                                            |
+| .trackmesh                     | Rides                                                            |
+| .trackstation                  | Rides                                                            |
 | .uimoviedefinition             |                                                                  |
-| .voxelskirt                    |                                                                  |
+| .voxelskirt                    | Terrain                                                          |
 | .weatherevents                 |                                                                  |
 | .wmeta                         |                                                                  |
 | .world                         |                                                                  |
